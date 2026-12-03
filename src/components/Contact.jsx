@@ -17,7 +17,7 @@ const contacts = [
     title: "Email",
     description: "Professional inquiries",
     link: contactDetails.email
-      ? `mailto:${contactDetails.email}`
+      ? `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(contactDetails.email)}`
       : ""
   },
   {
@@ -121,11 +121,7 @@ export default function Contact() {
                   {item.link ? (
                     <a
                       href={item.link}
-                      target={
-                        item.title === "Email"
-                          ? undefined
-                          : "_blank"
-                      }
+                      target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Open ${item.title}`}
                       className={cardStyle}
