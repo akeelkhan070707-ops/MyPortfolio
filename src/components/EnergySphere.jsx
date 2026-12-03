@@ -8,14 +8,22 @@ function Sphere() {
   const inner = useRef();
 
   useFrame((state, delta) => {
-    outer.current.rotation.y += delta * 0.15;
-    outer.current.rotation.x += delta * 0.08;
-    inner.current.rotation.y -= delta * 0.2;
+    if (outer.current) {
+      outer.current.rotation.y += delta * 0.15;
+      outer.current.rotation.x += delta * 0.08;
+    }
+
+    if (inner.current) {
+      inner.current.rotation.y -= delta * 0.2;
+    }
   });
 
   return (
-    <Float speed={1.5} rotationIntensity={0.3} floatIntensity={0.6}>
-
+    <Float
+      speed={1.5}
+      rotationIntensity={0.3}
+      floatIntensity={0.6}
+    >
       <mesh ref={outer}>
         <icosahedronGeometry args={[2, 3]} />
         <meshStandardMaterial
@@ -45,7 +53,9 @@ function Sphere() {
           key={ring}
           rotation={[ring * 0.8, ring * 0.5, 0]}
         >
-          <torusGeometry args={[2.4 + ring * 0.25, 0.012, 8, 100]} />
+          <torusGeometry
+            args={[2.4 + ring * 0.25, 0.012, 8, 100]}
+          />
           <meshBasicMaterial
             color="#ff1744"
             transparent
@@ -53,17 +63,24 @@ function Sphere() {
           />
         </mesh>
       ))}
-
     </Float>
   );
 }
 
 export default function EnergySphere() {
   return (
-    <div className="w-full h-[350px] md:h-[550px]">
+    <div className="relative w-full min-w-0 max-w-[350px] h-[320px] mx-auto md:max-w-none md:h-[550px] overflow-hidden">
       <Canvas
-        camera={{ position: [0, 0, 8], fov: 45 }}
+        camera={{
+          position: [0, 0, 8],
+          fov: 45,
+        }}
         dpr={[1, 1.5]}
+        style={{
+          width: "100%",
+          height: "100%",
+          display: "block",
+        }}
       >
         <ambientLight intensity={0.5} />
 
@@ -82,6 +99,7 @@ export default function EnergySphere() {
         <Sphere />
 
         <OrbitControls
+          target={[0, 0, 0]}
           enableZoom={false}
           enablePan={false}
           enableDamping
