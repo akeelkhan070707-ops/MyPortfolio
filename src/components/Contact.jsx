@@ -6,7 +6,7 @@ import ContactGlobe from "./ContactGlobe";
 
 const contactDetails = {
   email: "",
-  github: "",
+  github: "https://github.com/akeelkhan070707-ops",
   linkedin: "",
   resume: ""
 };
@@ -38,7 +38,7 @@ export default function Contact() {
   return (
     <section className="relative min-h-screen px-6 md:px-16 py-16">
 
-      <div className="max-w-7xl mx-auto grid md:grid-cols-2 items-center gap-12">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 items-center gap-12">
 
         {/* Contact Information */}
 
@@ -46,6 +46,7 @@ export default function Contact() {
           initial={{ opacity: 0, x: -40 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8 }}
+          className="min-w-0"
         >
 
           <p className="text-red-500 tracking-[6px] text-sm mb-6">
@@ -75,16 +76,19 @@ export default function Contact() {
 
               const content = (
                 <>
-                  <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-red-500/10">
-                    <Icon size={23} className="text-red-500" />
+                  <div className="w-12 h-12 shrink-0 flex items-center justify-center rounded-xl bg-red-500/10">
+                    <Icon
+                      size={23}
+                      className="text-red-500"
+                    />
                   </div>
 
-                  <div className="flex-1">
+                  <div className="flex-1 min-w-0">
                     <h3 className="font-semibold">
                       {item.title}
                     </h3>
 
-                    <p className="text-gray-500 text-sm mt-1">
+                    <p className="text-gray-400 text-sm mt-1">
                       {item.description}
                     </p>
                   </div>
@@ -92,10 +96,10 @@ export default function Contact() {
                   {item.link ? (
                     <ArrowUpRight
                       size={20}
-                      className="text-red-500"
+                      className="text-red-500 shrink-0"
                     />
                   ) : (
-                    <span className="text-xs text-gray-500">
+                    <span className="text-xs text-gray-500 shrink-0">
                       Coming soon
                     </span>
                   )}
@@ -103,7 +107,7 @@ export default function Contact() {
               );
 
               const cardStyle =
-                "flex items-center gap-4 p-5 rounded-xl border border-red-500/20 bg-white/[0.03] hover:border-red-500/60 transition-colors";
+                "flex items-center gap-3 sm:gap-4 p-4 sm:p-5 rounded-xl border border-red-500/20 bg-white/[0.03] hover:border-red-500/60 transition-colors";
 
               return (
                 <motion.div
@@ -111,14 +115,19 @@ export default function Contact() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.15 }}
-                  whileHover={{ x: 5 }}
+                  whileHover={item.link ? { x: 5 } : {}}
                 >
 
                   {item.link ? (
                     <a
                       href={item.link}
-                      target="_blank"
+                      target={
+                        item.title === "Email"
+                          ? undefined
+                          : "_blank"
+                      }
                       rel="noopener noreferrer"
+                      aria-label={`Open ${item.title}`}
                       className={cardStyle}
                     >
                       {content}
@@ -149,7 +158,7 @@ export default function Contact() {
           ) : (
             <button
               disabled
-              className="inline-flex items-center gap-3 mt-8 px-8 py-4 rounded-xl border border-red-500/30 text-gray-500 cursor-not-allowed"
+              className="inline-flex items-center gap-3 mt-8 px-6 sm:px-8 py-4 rounded-xl border border-red-500/30 text-gray-500 cursor-not-allowed"
             >
               <Download size={20} />
               Resume Coming Soon
@@ -164,6 +173,7 @@ export default function Contact() {
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1 }}
+          className="w-full min-w-0"
         >
 
           <ContactGlobe />
@@ -190,3 +200,4 @@ export default function Contact() {
     </section>
   );
 }
+
