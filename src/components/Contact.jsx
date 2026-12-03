@@ -5,7 +5,7 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 import ContactGlobe from "./ContactGlobe";
 
 const contactDetails = {
-  email: "",
+  email: "akeelkhan070707@gmail.com",
   github: "https://github.com/akeelkhan070707-ops",
   linkedin: "https://www.linkedin.com/in/pathan-akeel-khadar-khan-517688371/",
   resume: ""
