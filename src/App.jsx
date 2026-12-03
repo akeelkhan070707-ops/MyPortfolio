@@ -1,5 +1,11 @@
 
-import { useState, useCallback, useEffect } from "react";
+import {
+  useState,
+  useCallback,
+  useEffect,
+  lazy,
+  Suspense
+} from "react";
 
 import {
   BrowserRouter,
@@ -14,12 +20,29 @@ import Navbar from "./components/Navbar";
 import LoadingScreen from "./components/LoadingScreen";
 import CinematicBackground from "./components/CinematicBackground";
 
-import Home from "./components/Home";
-import About from "./components/About";
-import Skills from "./components/Skills";
-import Projects from "./components/Projects";
-import Contact from "./components/Contact";
+// LAZY LOADING
+const Home = lazy(() => import("./components/Home"));
+const About = lazy(() => import("./components/About"));
+const Skills = lazy(() => import("./components/Skills"));
+const Projects = lazy(() => import("./components/Projects"));
+const Contact = lazy(() => import("./components/Contact"));
 
+// PAGE LOADING ANIMATION
+function PageLoader() {
+  return (
+    <div className="min-h-[70vh] flex flex-col items-center justify-center">
+
+      <div className="w-12 h-12 rounded-full border-2 border-red-500/20 border-t-red-500 animate-spin" />
+
+      <p className="text-red-500 text-xs tracking-[5px] mt-6">
+        LOADING
+      </p>
+
+    </div>
+  );
+}
+
+// ANIMATED ROUTES
 function AnimatedPages() {
   const location = useLocation();
 
@@ -39,13 +62,23 @@ function AnimatedPages() {
         className="relative z-10"
       >
 
-        <Routes location={location}>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/skills" element={<Skills />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/contact" element={<Contact />} />
-        </Routes>
+        <Suspense fallback={<PageLoader />}>
+
+          <Routes location={location}>
+
+            <Route path="/" element={<Home />} />
+
+            <Route path="/about" element={<About />} />
+
+            <Route path="/skills" element={<Skills />} />
+
+            <Route path="/projects" element={<Projects />} />
+
+            <Route path="/contact" element={<Contact />} />
+
+          </Routes>
+
+        </Suspense>
 
       </motion.main>
 
@@ -53,6 +86,7 @@ function AnimatedPages() {
   );
 }
 
+// MAIN APPLICATION
 export default function App() {
   const [loading, setLoading] = useState(true);
 
