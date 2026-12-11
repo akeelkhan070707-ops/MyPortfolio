@@ -1,11 +1,14 @@
-
-import { motion, useReducedMotion } from "framer-motion";
+﻿import { motion, useReducedMotion } from "framer-motion";
 import {
-  Code2,
   Shield,
   Brain,
   Cpu,
-  Globe
+  Globe,
+  Box,
+  Activity,
+  Database,
+  CheckCircle2,
+  Layers3
 } from "lucide-react";
 
 const domains = [
@@ -15,23 +18,47 @@ const domains = [
   { icon: Globe, name: "Software Development" }
 ];
 
+const features = [
+  { icon: Box, title: "Interactive 3D Digital Twin" },
+  { icon: Activity, title: "Real-Time IoT Telemetry" },
+  { icon: Brain, title: "AI Anomaly Detection" },
+  { icon: Cpu, title: "Predictive Maintenance" },
+  { icon: Database, title: "Historical Data & Reports" },
+  { icon: Shield, title: "Role-Based Security" }
+];
+
+const metrics = [
+  { value: "96.87%", label: "Anomaly Detection Accuracy" },
+  { value: "95.28%", label: "Maximum Payload Reduction" },
+  { value: "420/420", label: "HTTP Benchmark Requests" },
+  { value: "10/10", label: "Automated Scenario Tests" }
+];
+
+const technologies = [
+  "React",
+  "Python",
+  "FastAPI",
+  "Three.js",
+  "MongoDB",
+  "Scikit-learn",
+  "WebSockets",
+  "Tailwind CSS",
+  "JWT"
+];
+
 export default function Projects() {
   const reduceMotion = useReducedMotion();
 
   return (
     <section className="relative min-h-screen px-6 md:px-16 py-16">
-
       <div className="max-w-7xl mx-auto">
-
-        {/* Page Heading */}
 
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: reduceMotion ? 0 : 0.8 }}
           className="text-center mb-14"
         >
-
           <p className="text-red-500 tracking-[5px] text-sm mb-5">
             03 / INNOVATION & DEVELOPMENT
           </p>
@@ -42,94 +69,115 @@ export default function Projects() {
           </h1>
 
           <p className="text-gray-400 mt-5">
-            Turning ideas into real-world solutions.
+            Engineering intelligent and secure digital solutions.
           </p>
-
         </motion.div>
 
-        {/* Development Card */}
-
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8 }}
-          className="relative overflow-hidden max-w-4xl mx-auto rounded-3xl border border-red-500/20 bg-white/[0.03] backdrop-blur-md p-10 md:p-16 text-center"
+        <motion.article
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: reduceMotion ? 0 : 0.8 }}
+          className="relative overflow-hidden rounded-3xl border border-red-500/30 bg-white/[0.03] backdrop-blur-md p-6 md:p-12"
         >
+          <div className="absolute top-0 right-0 w-80 h-80 bg-red-600/10 rounded-full blur-3xl pointer-events-none" />
 
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-72 h-72 bg-red-600/10 rounded-full blur-3xl pointer-events-none" />
-
-          {/* Animated Technology Icon */}
-
-          <div className="relative w-36 h-36 mx-auto mb-10 flex items-center justify-center">
-
-            <motion.div
-              animate={reduceMotion ? {} : { rotate: 360 }}
-              transition={{
-                duration: 12,
-                repeat: Infinity,
-                ease: "linear"
-              }}
-              className="absolute inset-0 rounded-3xl border border-red-500/40"
-            />
-
-            <motion.div
-              animate={reduceMotion ? {} : { rotate: -360 }}
-              transition={{
-                duration: 18,
-                repeat: Infinity,
-                ease: "linear"
-              }}
-              className="absolute inset-3 rounded-2xl border border-red-500/30"
-            />
-
-            <motion.div
-              animate={reduceMotion ? {} : { y: [0, -8, 0] }}
-              transition={{
-                duration: 3,
-                repeat: Infinity
-              }}
-            >
-              <Code2
-                size={65}
-                className="text-red-500"
-              />
-            </motion.div>
-
-          </div>
-
-          <h2 className="text-3xl md:text-5xl font-bold">
-            Currently Building
-          </h2>
-
-          <p className="text-gray-400 max-w-xl mx-auto mt-6 leading-relaxed">
-            I am exploring new ideas and developing projects
-            focused on cybersecurity, artificial intelligence,
-            IoT and software development.
-            Completed projects will be published here.
-          </p>
-
-          <div className="flex items-center justify-center gap-3 mt-8">
-
-            <span className="relative flex h-3 w-3">
-
-              <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-60" />
-
-              <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500" />
-
+          <div className="relative flex flex-wrap items-center justify-between gap-4 mb-8">
+            <span className="text-red-500 text-xs tracking-[3px] font-semibold">
+              01 / FLAGSHIP PROJECT
             </span>
 
-            <span className="text-red-500 text-xs tracking-widest">
-              DEVELOPMENT IN PROGRESS
+            <span className="flex items-center gap-2 text-green-400 text-xs border border-green-500/20 bg-green-500/10 rounded-full px-4 py-2">
+              <CheckCircle2 size={14} />
+              Functional Prototype
             </span>
-
           </div>
 
-        </motion.div>
+          <div className="relative grid lg:grid-cols-2 gap-10 items-center">
 
-        {/* Project Domains */}
+            <div>
+              <div className="w-16 h-16 rounded-2xl border border-red-500/30 bg-red-500/10 flex items-center justify-center mb-6">
+                <Layers3 size={32} className="text-red-500" />
+              </div>
+
+              <h2 className="text-4xl md:text-6xl font-black">
+                Cyber<span className="text-red-500">Twin</span>
+              </h2>
+
+              <h3 className="text-lg md:text-xl text-gray-300 mt-4">
+                Intelligent IoT Security Digital Twin
+              </h3>
+
+              <p className="text-gray-400 leading-relaxed mt-6">
+                An AI-powered platform combining interactive 3D
+                visualization, real-time simulated IoT telemetry,
+                anomaly detection and predictive maintenance.
+                Designed to explore virtual device resilience,
+                system health and intelligent security monitoring.
+              </p>
+
+              <div className="flex flex-wrap gap-2 mt-7">
+                {technologies.map((tech) => (
+                  <span
+                    key={tech}
+                    className="text-xs text-gray-300 border border-white/10 bg-white/5 rounded-full px-3 py-2"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {features.map((feature) => {
+                const Icon = feature.icon;
+
+                return (
+                  <motion.div
+                    key={feature.title}
+                    whileHover={reduceMotion ? {} : { y: -4 }}
+                    className="rounded-2xl border border-white/10 bg-black/30 p-5 hover:border-red-500/40 transition-colors"
+                  >
+                    <Icon size={26} className="text-red-500 mb-4" />
+                    <p className="text-sm font-semibold">
+                      {feature.title}
+                    </p>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="relative border-t border-white/10 mt-10 pt-8">
+            <p className="text-xs tracking-[3px] text-red-500 mb-6">
+              MEASURED PERFORMANCE
+            </p>
+
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              {metrics.map((metric) => (
+                <div
+                  key={metric.label}
+                  className="rounded-2xl border border-white/10 bg-black/20 p-5"
+                >
+                  <h4 className="text-2xl md:text-3xl font-black text-red-500">
+                    {metric.value}
+                  </h4>
+
+                  <p className="text-xs text-gray-400 mt-2">
+                    {metric.label}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <p className="text-xs text-gray-500 mt-5 leading-relaxed">
+              Results measured using synthetic IoT datasets and local
+              performance benchmarks. Physical hardware validation
+              and public cloud deployment remain pending.
+            </p>
+          </div>
+        </motion.article>
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 mt-12">
-
           {domains.map((domain, index) => {
             const Icon = domain.icon;
 
@@ -138,11 +186,10 @@ export default function Projects() {
                 key={domain.name}
                 initial={{ opacity: 0, y: 25 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.15 }}
+                transition={{ delay: reduceMotion ? 0 : index * 0.15 }}
                 whileHover={reduceMotion ? {} : { y: -7 }}
                 className="rounded-xl border border-red-500/20 bg-white/[0.03] p-6 text-center hover:border-red-500/60 transition-colors"
               >
-
                 <Icon
                   size={35}
                   className="text-red-500 mx-auto mb-4"
@@ -151,15 +198,11 @@ export default function Projects() {
                 <h3 className="text-sm font-semibold">
                   {domain.name}
                 </h3>
-
               </motion.div>
             );
           })}
-
         </div>
-
       </div>
-
     </section>
   );
 }
