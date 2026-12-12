@@ -1,4 +1,5 @@
-﻿import SignatureEffects from "./components/SignatureEffects";
+﻿import "./obsidian/TitaniumTheme.css";
+import SignatureEffects from "./components/SignatureEffects";
 import AuroraBackground from "./components/AuroraBackground";
 import { lazy, Suspense, useLayoutEffect } from "react";
 import {
@@ -17,8 +18,8 @@ import {
 import Navbar from "./components/Navbar";
 
 const Home = lazy(() => import("./obsidian/ObsidianHome"));
-const About = lazy(() => import("./components/About"));
-const Skills = lazy(() => import("./components/Skills"));
+const About = lazy(() => import("./obsidian/ObsidianAbout"));
+const Skills = lazy(() => import("./obsidian/ObsidianSkills"));
 const Projects = lazy(() => import("./components/Projects"));
 const Contact = lazy(() => import("./components/Contact"));
 
@@ -98,6 +99,9 @@ export default function App() {
     </BrowserRouter>
   );
 }
+
+
+
 
 
 
