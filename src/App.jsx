@@ -1,7 +1,8 @@
-﻿import "./obsidian/TitaniumTheme.css";
+﻿import TitaniumIntro from "./obsidian/TitaniumIntro";
+import "./obsidian/TitaniumTheme.css";
 import SignatureEffects from "./components/SignatureEffects";
 import AuroraBackground from "./components/AuroraBackground";
-import { lazy, Suspense, useLayoutEffect } from "react";
+import { lazy, Suspense, useLayoutEffect, useState, useCallback } from "react";
 import {
   BrowserRouter,
   Routes,
@@ -95,12 +96,41 @@ function PortfolioPages() {
 }
 
 export default function App() {
+  const [showIntro, setShowIntro] = useState(() => {
+    try {
+      return window.location.pathname === "/" &&
+        sessionStorage.getItem("titanium-intro-seen") !== "true" &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    } catch {
+      return false;
+    }
+  });
+
+  const completeIntro = useCallback(() => {
+    try {
+      sessionStorage.setItem("titanium-intro-seen", "true");
+    } catch {
+      // Continue when browser storage is unavailable.
+    }
+
+    setShowIntro(false);
+  }, []);
+
   return (
     <BrowserRouter>
-      <PortfolioPages />
+      <div inert={showIntro}>
+        <PortfolioPages />
+      </div>
+
+      <AnimatePresence>
+        {showIntro && (
+          <TitaniumIntro onComplete={completeIntro} />
+        )}
+      </AnimatePresence>
     </BrowserRouter>
   );
 }
+
 
 
 
