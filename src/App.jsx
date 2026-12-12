@@ -1,4 +1,4 @@
-﻿import TitaniumIntro from "./obsidian/TitaniumIntro";
+﻿import TitaniumIntro from "./obsidian/intro/OriginIntro";
 import "./obsidian/TitaniumTheme.css";
 import SignatureEffects from "./components/SignatureEffects";
 import AuroraBackground from "./components/AuroraBackground";
@@ -99,7 +99,7 @@ export default function App() {
   const [showIntro, setShowIntro] = useState(() => {
     try {
       return window.location.pathname === "/" &&
-        sessionStorage.getItem("titanium-intro-seen") !== "true" &&
+        sessionStorage.getItem("titanium-origin-v1-seen") !== "true" &&
         !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     } catch {
       return false;
@@ -108,7 +108,7 @@ export default function App() {
 
   const completeIntro = useCallback(() => {
     try {
-      sessionStorage.setItem("titanium-intro-seen", "true");
+      sessionStorage.setItem("titanium-origin-v1-seen", "true");
     } catch {
       // Continue when browser storage is unavailable.
     }
@@ -130,6 +130,8 @@ export default function App() {
     </BrowserRouter>
   );
 }
+
+
 
 
 
