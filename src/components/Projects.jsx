@@ -1,225 +1,292 @@
 ﻿import { motion, useReducedMotion } from "framer-motion";
 import {
-  Shield,
-  Brain,
-  Cpu,
-  Globe,
-  Box,
-  Activity,
-  Database,
-  CheckCircle2,
-  Layers3
+  Shield, Brain, Cpu, Activity, Database,
+  Layers3, Server, Monitor, ArrowDown
 } from "lucide-react";
-
-const domains = [
-  { icon: Shield, name: "Cybersecurity" },
-  { icon: Brain, name: "Artificial Intelligence" },
-  { icon: Cpu, name: "Internet of Things" },
-  { icon: Globe, name: "Software Development" }
-];
+import ProjectShowcase from "./ProjectShowcase";
 
 const features = [
-  { icon: Box, title: "Interactive 3D Digital Twin" },
-  { icon: Activity, title: "Real-Time IoT Telemetry" },
-  { icon: Brain, title: "AI Anomaly Detection" },
-  { icon: Cpu, title: "Predictive Maintenance" },
-  { icon: Database, title: "Historical Data & Reports" },
-  { icon: Shield, title: "Role-Based Security" }
+  { icon: Layers3, title: "3D Digital Twin", text: "Interactive virtual infrastructure and device visualization." },
+  { icon: Activity, title: "Real-Time Telemetry", text: "Continuous monitoring of simulated IoT sensor data." },
+  { icon: Brain, title: "Intelligent Detection", text: "Machine learning for anomaly detection and predictive maintenance." },
+  { icon: Shield, title: "Access Control", text: "JWT authentication, role-based permissions and audit logging." },
+  { icon: Database, title: "Historical Intelligence", text: "Persistent telemetry, historical replay and report generation." },
+  { icon: Cpu, title: "Scenario Simulation", text: "Virtual device failure and connectivity experiments." }
 ];
 
 const metrics = [
-  { value: "96.87%", label: "Anomaly Detection Accuracy" },
-  { value: "95.28%", label: "Maximum Payload Reduction" },
-  { value: "420/420", label: "HTTP Benchmark Requests" },
-  { value: "10/10", label: "Automated Scenario Tests" }
+  { value: "96.87%", label: "Anomaly detection accuracy", detail: "Synthetic test dataset" },
+  { value: "95.28%", label: "Maximum compression reduction", detail: "Local response benchmark" },
+  { value: "420/420", label: "Successful HTTP requests", detail: "Local sequential testing" },
+  { value: "10/10", label: "Scenario tests passed", detail: "Automated simulation tests" }
 ];
 
-const technologies = [
-  "React",
-  "Python",
-  "FastAPI",
-  "Three.js",
-  "MongoDB",
-  "Scikit-learn",
-  "WebSockets",
-  "Tailwind CSS",
-  "JWT", "Vercel", "Render", "MongoDB Atlas"
+const architecture = [
+  { icon: Cpu, title: "Simulation Layer", text: "Virtual IoT devices and sensor telemetry" },
+  { icon: Server, title: "Backend Services", text: "Python, FastAPI, REST APIs and WebSockets" },
+  { icon: Brain, title: "Intelligence & Storage", text: "Scikit-learn models and MongoDB" },
+  { icon: Monitor, title: "Visualization Layer", text: "React, Three.js and interactive analytics" }
+];
+
+const stack = [
+  "React", "Python", "FastAPI", "Three.js",
+  "MongoDB", "Scikit-learn", "WebSockets",
+  "Tailwind CSS", "JWT", "Vercel", "Render", "MongoDB Atlas"
 ];
 
 export default function Projects() {
-  const reduceMotion = useReducedMotion();
+  const reduced = useReducedMotion();
+
+  const reveal = {
+    initial: reduced ? false : { opacity: 0, y: 30 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, amount: 0.15 },
+    transition: { duration: reduced ? 0 : 0.65 }
+  };
 
   return (
-    <section className="relative min-h-screen px-6 md:px-16 py-16">
+    <section className="relative bg-[#05030a] px-6 md:px-16 py-24">
       <div className="max-w-7xl mx-auto">
 
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: reduceMotion ? 0 : 0.8 }}
-          className="text-center mb-14"
-        >
-          <p className="text-red-500 tracking-[5px] text-sm mb-5">
-            03 / INNOVATION & DEVELOPMENT
+        <motion.header {...reveal}>
+          <p className="text-violet-400 text-xs tracking-[5px]">
+            02 / SELECTED ENGINEERING WORK
           </p>
 
-          <h1 className="text-5xl md:text-7xl font-black">
-            Featured
-            <span className="text-red-500"> Projects.</span>
-          </h1>
+          <h2 className="text-5xl md:text-8xl font-black tracking-tight mt-6">
+            Ideas into
+            <span className="block text-violet-400">reality.</span>
+          </h2>
 
-          <p className="text-gray-400 mt-5">
-            Engineering intelligent and secure digital solutions.
+          <p className="text-gray-400 mt-6 max-w-xl leading-relaxed">
+            Exploring complex engineering challenges through
+            practical software and intelligent connected systems.
           </p>
-        </motion.div>
+        </motion.header>
 
-        <motion.article
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: reduceMotion ? 0 : 0.8 }}
-          className="relative overflow-hidden rounded-3xl border border-red-500/30 bg-white/[0.03] backdrop-blur-md p-6 md:p-12"
-        >
-          <div className="absolute top-0 right-0 w-80 h-80 bg-red-600/10 rounded-full blur-3xl pointer-events-none" />
+        <article className="mt-20">
 
-          <div className="relative flex flex-wrap items-center justify-between gap-4 mb-8">
-            <span className="text-red-500 text-xs tracking-[3px] font-semibold">
-              01 / FLAGSHIP PROJECT
-            </span>
+          <motion.div {...reveal}
+            className="border-t border-violet-500/20 pt-10">
 
-            <span className="flex items-center gap-2 text-green-400 text-xs border border-green-500/20 bg-green-500/10 rounded-full px-4 py-2">
-              <CheckCircle2 size={14} />
-              Cloud-Deployed Prototype
-            </span>
-          </div>
-
-          <div className="relative grid lg:grid-cols-2 gap-10 items-center">
-
-            <div>
-              <div className="w-16 h-16 rounded-2xl border border-red-500/30 bg-red-500/10 flex items-center justify-center mb-6">
-                <Layers3 size={32} className="text-red-500" />
-              </div>
-
-              <h2 className="text-4xl md:text-6xl font-black">
-                Cyber<span className="text-red-500">Twin</span>
-              </h2>
-
-              <h3 className="text-lg md:text-xl text-gray-300 mt-4">
-                Intelligent IoT Security Digital Twin
-              </h3>
-
-              <p className="text-gray-400 leading-relaxed mt-6">
-                An AI-powered platform combining interactive 3D
-                visualization, real-time simulated IoT telemetry,
-                anomaly detection and predictive maintenance.
-                Designed to explore virtual device resilience,
-                system health and intelligent security monitoring.
-              </p>
-
-              <div className="flex flex-wrap gap-2 mt-7">
-                {technologies.map((tech) => (
-                  <span
-                    key={tech}
-                    className="text-xs text-gray-300 border border-white/10 bg-white/5 rounded-full px-3 py-2"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <span className="text-xs tracking-[4px] text-violet-400">
+                PROJECT / 001
+              </span>
+              <span className="text-xs text-emerald-400">
+                Cloud-deployed prototype
+              </span>
             </div>
 
-              <div className="flex flex-wrap gap-4 mt-8">
-                <a
-                  href="https://cyber-twin-nine.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 hover:bg-red-700 px-6 py-3 text-sm font-semibold text-white transition-all hover:shadow-lg hover:shadow-red-600/30"
-                >
-                  Live Demo &#8599;
-                </a>
+            <h3 className="text-6xl md:text-9xl font-black tracking-tighter mt-8">
+              Cyber<span className="text-violet-400">Twin.</span>
+            </h3>
+
+            <p className="text-xl md:text-3xl text-gray-300 mt-5">
+              Intelligent IoT Security Digital Twin
+            </p>
+
+            <div className="grid md:grid-cols-2 gap-10 mt-12">
+
+              <div>
+                <p className="text-xs tracking-[3px] text-violet-400 mb-4">
+                  THE CHALLENGE
+                </p>
+                <p className="text-gray-300 leading-relaxed">
+                  Connected devices generate continuous telemetry.
+                  Identifying abnormal behavior and understanding
+                  device health can be challenging without a
+                  unified monitoring environment.
+                </p>
               </div>
 
-              <p className="text-xs text-gray-400 mt-4">
-                No account required. Explore the live dashboard with secure, read-only guest access.
-                Free-tier backend may require a short startup delay.
-              </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {features.map((feature) => {
+              <div>
+                <p className="text-xs tracking-[3px] text-violet-400 mb-4">
+                  THE SOLUTION
+                </p>
+                <p className="text-gray-300 leading-relaxed">
+                  CyberTwin combines simulated IoT infrastructure,
+                  machine learning, real-time analytics and
+                  interactive 3D visualization in one platform.
+                </p>
+              </div>
+
+            </div>
+          </motion.div>
+
+          <ProjectShowcase />
+
+          <motion.div {...reveal} className="mt-24">
+
+            <p className="text-xs tracking-[4px] text-violet-400">
+              IMPLEMENTED CAPABILITIES
+            </p>
+
+            <h3 className="text-3xl md:text-5xl font-bold mt-5">
+              Beyond the interface.
+            </h3>
+
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-10 mt-10">
+
+              {features.map((feature, index) => {
                 const Icon = feature.icon;
 
                 return (
                   <motion.div
                     key={feature.title}
-                    whileHover={reduceMotion ? {} : { y: -4 }}
-                    className="rounded-2xl border border-white/10 bg-black/30 p-5 hover:border-red-500/40 transition-colors"
+                    {...reveal}
+                    className="border-t border-white/10 py-8"
                   >
-                    <Icon size={26} className="text-red-500 mb-4" />
-                    <p className="text-sm font-semibold">
+                    <div className="flex items-center justify-between">
+                      <Icon size={30} className="text-violet-400" />
+                      <span className="text-xs text-gray-500">
+                        0{index + 1}
+                      </span>
+                    </div>
+
+                    <h4 className="text-xl font-semibold mt-5">
                       {feature.title}
+                    </h4>
+
+                    <p className="text-sm text-gray-400 leading-relaxed mt-3">
+                      {feature.text}
                     </p>
                   </motion.div>
                 );
               })}
-            </div>
-          </div>
 
-          <div className="relative border-t border-white/10 mt-10 pt-8">
-            <p className="text-xs tracking-[3px] text-red-500 mb-6">
-              MEASURED PERFORMANCE
+            </div>
+          </motion.div>
+
+          <motion.div {...reveal}
+            className="mt-20 rounded-3xl border border-violet-500/20 bg-[#0b0714] p-6 md:p-12">
+
+            <p className="text-xs tracking-[4px] text-violet-400">
+              SYSTEM ARCHITECTURE
             </p>
 
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <h3 className="text-3xl md:text-5xl font-bold mt-5">
+              From data to intelligence.
+            </h3>
+
+            <p className="text-gray-400 mt-4">
+              Simplified overview of the application data flow.
+            </p>
+
+            <div className="max-w-3xl mx-auto mt-12">
+
+              {architecture.map((layer, index) => {
+                const Icon = layer.icon;
+
+                return (
+                  <div key={layer.title}>
+
+                    <motion.div
+                      {...reveal}
+                      className="relative flex items-center gap-5 rounded-2xl border border-violet-500/25 bg-violet-500/5 p-5 md:p-7"
+                    >
+
+                      <div className="shrink-0 w-14 h-14 rounded-xl bg-violet-500/10 flex items-center justify-center">
+                        <Icon size={28} className="text-violet-400" />
+                      </div>
+
+                      <div>
+                        <h4 className="font-semibold text-lg">
+                          {layer.title}
+                        </h4>
+                        <p className="text-xs md:text-sm text-gray-400 mt-2">
+                          {layer.text}
+                        </p>
+                      </div>
+
+                    </motion.div>
+
+                    {index < architecture.length - 1 && (
+                      <div className="relative h-12 flex items-center justify-center">
+                        <div className="absolute h-full w-px bg-violet-500/30" />
+
+                        <motion.div
+                          animate={reduced ? {} : { y: [-10, 10, -10] }}
+                          transition={{
+                            duration: 2,
+                            repeat: reduced ? 0 : Infinity
+                          }}
+                        >
+                          <ArrowDown size={18} className="text-violet-400" />
+                        </motion.div>
+                      </div>
+                    )}
+
+                  </div>
+                );
+              })}
+
+            </div>
+          </motion.div>
+
+          <motion.div {...reveal} className="mt-24">
+
+            <p className="text-xs tracking-[4px] text-violet-400">
+              VALIDATION & PERFORMANCE
+            </p>
+
+            <h3 className="text-3xl md:text-5xl font-bold mt-5">
+              Measured. Not assumed.
+            </h3>
+
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+
               {metrics.map((metric) => (
-                <div
-                  key={metric.label}
-                  className="rounded-2xl border border-white/10 bg-black/20 p-5"
-                >
-                  <h4 className="text-2xl md:text-3xl font-black text-red-500">
+                <div key={metric.label}
+                  className="border-t border-violet-500/30 pt-7">
+
+                  <p className="text-3xl md:text-5xl font-black text-violet-400 tracking-tight">
                     {metric.value}
+                  </p>
+
+                  <h4 className="text-sm font-semibold mt-4">
+                    {metric.label}
                   </h4>
 
                   <p className="text-xs text-gray-400 mt-2">
-                    {metric.label}
+                    {metric.detail}
                   </p>
+
                 </div>
               ))}
+
             </div>
 
-            <p className="text-xs text-gray-500 mt-5 leading-relaxed">
-              Results measured using synthetic IoT datasets and local
-              performance benchmarks. Physical hardware validation
-              remains pending. Cloud deployment and initial access-control tests are complete.
+            <p className="text-sm text-gray-400 leading-relaxed mt-10 max-w-3xl">
+              Results are based on synthetic IoT datasets and local
+              benchmarks. Physical hardware validation remains pending.
+              The application is a cloud-deployed prototype, not a
+              production-certified security system.
             </p>
-          </div>
-        </motion.article>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 mt-12">
-          {domains.map((domain, index) => {
-            const Icon = domain.icon;
+          </motion.div>
 
-            return (
-              <motion.div
-                key={domain.name}
-                initial={{ opacity: 0, y: 25 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: reduceMotion ? 0 : index * 0.15 }}
-                whileHover={reduceMotion ? {} : { y: -7 }}
-                className="rounded-xl border border-red-500/20 bg-white/[0.03] p-6 text-center hover:border-red-500/60 transition-colors"
-              >
-                <Icon
-                  size={35}
-                  className="text-red-500 mx-auto mb-4"
-                />
+          <motion.div {...reveal}
+            className="mt-20 border-t border-white/10 pt-10">
 
-                <h3 className="text-sm font-semibold">
-                  {domain.name}
-                </h3>
-              </motion.div>
-            );
-          })}
-        </div>
+            <p className="text-xs tracking-[4px] text-violet-400">
+              TECHNOLOGY STACK
+            </p>
+
+            <div className="flex flex-wrap gap-3 mt-6">
+
+              {stack.map((tech) => (
+                <span key={tech}
+                  className="rounded-full border border-white/10 px-5 py-3 text-sm text-gray-300 hover:border-violet-400 transition-colors">
+                  {tech}
+                </span>
+              ))}
+
+            </div>
+          </motion.div>
+
+        </article>
       </div>
     </section>
   );
 }
-
-

@@ -1,4 +1,4 @@
-
+﻿
 import { motion } from "framer-motion";
 import { Mail, Download, ArrowUpRight } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
@@ -49,13 +49,13 @@ export default function Contact() {
           className="min-w-0"
         >
 
-          <p className="text-red-500 tracking-[6px] text-sm mb-6">
+          <p className="text-violet-500 tracking-[6px] text-sm mb-6">
             04 / GET IN TOUCH
           </p>
 
           <h1 className="text-5xl md:text-7xl font-black">
             Let's
-            <span className="block text-red-500">
+            <span className="block text-violet-500">
               Connect.
             </span>
           </h1>
@@ -76,10 +76,10 @@ export default function Contact() {
 
               const content = (
                 <>
-                  <div className="w-12 h-12 shrink-0 flex items-center justify-center rounded-xl bg-red-500/10">
+                  <div className="w-12 h-12 shrink-0 flex items-center justify-center rounded-xl bg-violet-500/10">
                     <Icon
                       size={23}
-                      className="text-red-500"
+                      className="text-violet-500"
                     />
                   </div>
 
@@ -96,7 +96,7 @@ export default function Contact() {
                   {item.link ? (
                     <ArrowUpRight
                       size={20}
-                      className="text-red-500 shrink-0"
+                      className="text-violet-500 shrink-0"
                     />
                   ) : (
                     <span className="text-xs text-gray-500 shrink-0">
@@ -107,7 +107,7 @@ export default function Contact() {
               );
 
               const cardStyle =
-                "flex items-center gap-3 sm:gap-4 p-4 sm:p-5 rounded-xl border border-red-500/20 bg-white/[0.03] hover:border-red-500/60 transition-colors";
+                "flex items-center gap-3 sm:gap-4 p-4 sm:p-5 rounded-xl border border-violet-500/20 bg-white/[0.03] hover:border-violet-500/60 transition-colors";
 
               return (
                 <motion.div
@@ -146,7 +146,7 @@ export default function Contact() {
             <a
               href={contactDetails.resume}
               download
-              className="inline-flex items-center gap-3 mt-8 px-8 py-4 rounded-xl bg-red-600 hover:bg-red-700 font-semibold transition-colors"
+              className="inline-flex items-center gap-3 mt-8 px-8 py-4 rounded-xl bg-violet-600 hover:bg-violet-700 font-semibold transition-colors"
             >
               <Download size={20} />
               Download Resume
@@ -154,7 +154,7 @@ export default function Contact() {
           ) : (
             <button
               disabled
-              className="inline-flex items-center gap-3 mt-8 px-6 sm:px-8 py-4 rounded-xl border border-red-500/30 text-gray-500 cursor-not-allowed"
+              className="inline-flex items-center gap-3 mt-8 px-6 sm:px-8 py-4 rounded-xl border border-violet-500/30 text-gray-500 cursor-not-allowed"
             >
               <Download size={20} />
               Resume Coming Soon
@@ -174,7 +174,7 @@ export default function Contact() {
 
           <ContactGlobe />
 
-          <p className="text-center text-red-500/70 text-xs tracking-[5px]">
+          <p className="text-center text-violet-500/70 text-xs tracking-[5px]">
             GLOBAL CONNECTION
           </p>
 
@@ -184,10 +184,10 @@ export default function Contact() {
 
       {/* Footer */}
 
-      <footer className="max-w-7xl mx-auto mt-20 pt-8 border-t border-red-500/15 text-center">
+      <footer className="max-w-7xl mx-auto mt-20 pt-8 border-t border-violet-500/15 text-center">
 
         <p className="text-gray-500 text-sm">
-          © {new Date().getFullYear()} Akeel.
+          &copy; {new Date().getFullYear()} Akeel.
           Designed & Developed with Passion.
         </p>
 
@@ -196,3 +196,6 @@ export default function Contact() {
     </section>
   );
 }
+
+
+

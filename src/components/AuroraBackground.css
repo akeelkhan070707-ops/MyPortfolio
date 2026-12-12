@@ -1,0 +1,193 @@
+﻿.aurora-environment {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  background: #07060d;
+  --mouse-x: 50vw;
+  --mouse-y: 50vh;
+}
+
+.aurora-light {
+  position: absolute;
+  width: 65vw;
+  height: 65vw;
+  border-radius: 50%;
+  filter: blur(100px);
+  will-change: transform;
+}
+
+.aurora-one {
+  top: -35%;
+  left: -15%;
+  background: radial-gradient(
+    circle,
+    rgba(109, 40, 217, 0.28),
+    transparent 68%
+  );
+  animation: aurora-drift 22s ease-in-out infinite alternate;
+}
+
+.aurora-two {
+  bottom: -45%;
+  right: -15%;
+  background: radial-gradient(
+    circle,
+    rgba(124, 58, 237, 0.25),
+    transparent 65%
+  );
+  animation: aurora-drift 28s ease-in-out infinite alternate-reverse;
+}
+
+.aurora-three {
+  top: 10%;
+  left: 35%;
+  background: radial-gradient(
+    circle,
+    rgba(76, 29, 149, 0.18),
+    transparent 65%
+  );
+  animation: aurora-drift 18s ease-in-out infinite alternate;
+}
+
+.aurora-beam {
+  position: absolute;
+  width: 160%;
+  height: 180px;
+  left: -30%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(139, 92, 246, 0.07),
+    rgba(196, 181, 253, 0.12),
+    transparent
+  );
+  filter: blur(35px);
+}
+
+.beam-one {
+  top: 20%;
+  transform: rotate(-25deg);
+  animation: beam-flow 18s ease-in-out infinite alternate;
+}
+
+.beam-two {
+  bottom: 15%;
+  transform: rotate(25deg);
+  animation: beam-flow 24s ease-in-out infinite alternate-reverse;
+}
+
+.aurora-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(
+      rgba(167, 139, 250, 0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(167, 139, 250, 0.025) 1px,
+      transparent 1px
+    );
+  background-size: 80px 80px;
+  mask-image: radial-gradient(
+    ellipse at center,
+    black,
+    transparent 85%
+  );
+}
+
+.aurora-spotlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    350px circle at var(--mouse-x) var(--mouse-y),
+    rgba(139, 92, 246, 0.10),
+    transparent 80%
+  );
+}
+
+.aurora-particles {
+  position: absolute;
+  inset: 0;
+}
+
+.aurora-particles span {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #c4b5fd;
+  box-shadow: 0 0 10px #8b5cf6;
+  opacity: 0.35;
+  animation: particle-float 15s ease-in-out infinite;
+}
+
+.aurora-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 35%,
+    rgba(3, 2, 8, 0.6) 100%
+  );
+}
+
+@keyframes aurora-drift {
+  from {
+    transform: translate3d(-5%, -5%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(18%, 12%, 0) scale(1.15);
+  }
+}
+
+@keyframes beam-flow {
+  from {
+    transform: translateY(-60px) rotate(-25deg);
+  }
+  to {
+    transform: translateY(100px) rotate(-15deg);
+  }
+}
+
+@keyframes particle-float {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translateY(-35px);
+    opacity: 0.6;
+  }
+}
+
+@media (max-width: 768px) {
+  .aurora-light {
+    width: 100vw;
+    height: 100vw;
+    filter: blur(65px);
+  }
+
+  .aurora-spotlight,
+  .aurora-beam {
+    display: none;
+  }
+
+  .aurora-particles span:nth-child(n+13) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-environment * {
+    animation: none !important;
+    will-change: auto;
+  }
+
+  .aurora-spotlight {
+    display: none;
+  }
+}

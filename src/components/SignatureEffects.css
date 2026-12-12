@@ -1,0 +1,84 @@
+﻿.luxury-skill-card,
+.signature-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  --spot-x: 50%;
+  --spot-y: 50%;
+  --spot-opacity: 0;
+}
+
+.luxury-skill-card::before,
+.signature-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+
+  background: radial-gradient(
+    240px circle at var(--spot-x) var(--spot-y),
+    rgba(167, 139, 250, 0.19),
+    rgba(139, 92, 246, 0.05) 45%,
+    transparent 75%
+  );
+
+  opacity: var(--spot-opacity);
+  transition: opacity 0.35s ease;
+}
+
+.luxury-skill-card::after,
+.signature-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+
+  background: radial-gradient(
+    160px circle at var(--spot-x) var(--spot-y),
+    rgba(216, 180, 254, 0.9),
+    transparent 80%
+  );
+
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+
+  mask-composite: exclude;
+
+  opacity: var(--spot-opacity);
+  transition: opacity 0.3s ease;
+}
+
+.skill-icon {
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.luxury-skill-card:hover .skill-icon {
+  transform: translateY(-2px) scale(1.08);
+
+  box-shadow:
+    0 0 20px rgba(139, 92, 246, 0.25);
+}
+
+.luxury-portfolio a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .luxury-skill-card::before,
+  .luxury-skill-card::after,
+  .signature-card::before,
+  .signature-card::after {
+    display: none;
+  }
+
+  .luxury-skill-card:hover .skill-icon {
+    transform: none;
+  }
+}

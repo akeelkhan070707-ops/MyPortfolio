@@ -1,58 +1,120 @@
-
-import { motion } from "framer-motion";
-import EnergySphere from "./EnergySphere";
+﻿import { motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight, ArrowDown } from "lucide-react";
+import { FaGithub } from "react-icons/fa";
+import { Link } from "react-router-dom";
+import GenesisMonogram from "./GenesisMonogram";
+import "./Genesis.css";
 
 export default function Home() {
+  const reduced = useReducedMotion();
+
+  const reveal = (delay) => ({
+    initial: reduced ? false : { opacity: 0, y: 25 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.8, delay: reduced ? 0 : delay }
+  });
+
   return (
-    <section className="relative min-h-[calc(100svh-80px)] flex items-center overflow-hidden px-5 md:px-16 py-12 md:py-0">
+    <section className="genesis-hero">
 
-      <div className="grid grid-cols-1 md:grid-cols-2 items-center w-full max-w-7xl mx-auto gap-6">
+      <div className="genesis-grid" />
 
-        {/* Welcome Text */}
+      <div className="genesis-topline">
+        <span>INDEPENDENT DEVELOPER</span>
+        <span>PORTFOLIO / 2026</span>
+      </div>
+
+      <div className="genesis-content">
 
         <motion.div
-          initial={{ opacity: 0, x: -40 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1 }}
-          className="relative z-10 text-center md:text-left min-w-0"
+          className="genesis-intro"
+          {...reveal(0.15)}
         >
+          <div className="genesis-availability">
+            <span />
+            OPEN TO INTERNSHIPS
+          </div>
 
-          <p className="text-red-500 tracking-[5px] md:tracking-[8px] text-xs md:text-sm mb-6">
-            WELCOME TO
-          </p>
+          <p className="genesis-eyebrow">Hello, I'm</p>
 
-          <h1 className="text-5xl sm:text-6xl lg:text-8xl font-black tracking-tight">
-            AKEEL'S
+          <h1>
+            Akeel
+            <br />
+            Khan<span>.</span>
           </h1>
 
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black mt-3 text-transparent bg-clip-text bg-gradient-to-r from-red-300 via-red-500 to-red-800">
-            PORTFOLIO
-          </h2>
+          <p className="genesis-description">
+            Engineering intelligent systems.
+            Building secure digital experiences.
+          </p>
 
-          <motion.div
-            initial={{ width: 0 }}
-            animate={{ width: 120 }}
-            transition={{ duration: 1.5 }}
-            className="h-[2px] bg-red-500 mt-8 mx-auto md:mx-0"
-          />
-
+          <Link to="/about" className="genesis-text-link">
+            Discover my story <ArrowUpRight size={16} />
+          </Link>
         </motion.div>
 
-        {/* Interactive 3D Sphere */}
+        <motion.div
+          className="genesis-art"
+          {...reveal(0)}
+        >
+          <GenesisMonogram />
+
+          <span className="genesis-art-label">
+            DIGITAL GENESIS / 001
+          </span>
+        </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.2 }}
-          className="w-full min-w-0 flex items-center justify-center"
+          className="genesis-role"
+          {...reveal(0.3)}
         >
+          <p className="genesis-eyebrow">My focus</p>
 
-          <EnergySphere />
+          <h2>
+            Cybersecurity
+            <br />
+            <span>&amp; IoT</span>
+            <br />
+            Developer.
+          </h2>
 
+          <p className="genesis-description">
+            Exploring the intersection of security,
+            connected devices and intelligent software.
+          </p>
+
+          <Link to="/projects" className="genesis-button">
+            Explore my work <ArrowUpRight size={18} />
+          </Link>
         </motion.div>
 
       </div>
 
+      <motion.div
+        className="genesis-footer"
+        {...reveal(0.5)}
+      >
+        <a
+          href="https://github.com/akeelkhan070707-ops"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub profile"
+          className="genesis-social"
+        >
+          <FaGithub size={21} />
+        </a>
+
+        <Link to="/about" className="genesis-discover">
+          DISCOVER MY WORLD
+          <ArrowDown size={16} />
+        </Link>
+
+        <Link to="/contact" className="genesis-text-link">
+          Get in touch <ArrowUpRight size={16} />
+        </Link>
+      </motion.div>
+
     </section>
   );
 }
+

@@ -1,4 +1,4 @@
-
+﻿
 import { useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { OrbitControls, Float } from "@react-three/drei";
@@ -34,7 +34,7 @@ function Globe() {
           <sphereGeometry args={[1.98, 40, 40]} />
           <meshStandardMaterial
             color="#100008"
-            emissive="#ff003c"
+            emissive="#8b5cf6"
             emissiveIntensity={0.08}
             roughness={0.5}
             metalness={0.6}
@@ -46,7 +46,7 @@ function Globe() {
         <mesh>
           <sphereGeometry args={[2, 32, 24]} />
           <meshBasicMaterial
-            color="#ff1744"
+            color="#a78bfa"
             wireframe
             transparent
             opacity={0.3}
@@ -75,7 +75,7 @@ function Globe() {
             args={[2.4 + ring * 0.25, 0.012, 8, 100]}
           />
           <meshBasicMaterial
-            color="#ff003c"
+            color="#8b5cf6"
             transparent
             opacity={0.35}
           />
@@ -99,7 +99,7 @@ export default function ContactGlobe() {
 
         <pointLight
           position={[4, 4, 5]}
-          color="#ff003c"
+          color="#8b5cf6"
           intensity={30}
         />
 
@@ -117,3 +117,4 @@ export default function ContactGlobe() {
     </div>
   );
 }
+
