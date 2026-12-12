@@ -1,4 +1,4 @@
-﻿import TitaniumIntro from "./obsidian/intro/OriginIntro";
+﻿
 import "./obsidian/TitaniumTheme.css";
 import SignatureEffects from "./components/SignatureEffects";
 import AuroraBackground from "./components/AuroraBackground";
@@ -17,6 +17,8 @@ import {
 } from "framer-motion";
 
 import Navbar from "./components/Navbar";
+
+const TitaniumIntro = lazy(() => import("./obsidian/fracture/RealityIntro"));
 
 const Home = lazy(() => import("./obsidian/ObsidianHome"));
 const About = lazy(() => import("./obsidian/ObsidianAbout"));
@@ -99,7 +101,7 @@ export default function App() {
   const [showIntro, setShowIntro] = useState(() => {
     try {
       return window.location.pathname === "/" &&
-        sessionStorage.getItem("titanium-origin-v1-seen") !== "true" &&
+        sessionStorage.getItem("titanium-fracture-v1-seen") !== "true" &&
         !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     } catch {
       return false;
@@ -108,7 +110,7 @@ export default function App() {
 
   const completeIntro = useCallback(() => {
     try {
-      sessionStorage.setItem("titanium-origin-v1-seen", "true");
+      sessionStorage.setItem("titanium-fracture-v1-seen", "true");
     } catch {
       // Continue when browser storage is unavailable.
     }
@@ -124,12 +126,29 @@ export default function App() {
 
       <AnimatePresence>
         {showIntro && (
-          <TitaniumIntro onComplete={completeIntro} />
+          <Suspense fallback={
+      <div style={{
+        position: "fixed",
+        inset: 0,
+        zIndex: 99999,
+        background: "#08090c",
+        color: "#dde7f3",
+        display: "grid",
+        placeItems: "center"
+      }}>
+        <button onClick={completeIntro}>
+          Skip intro
+        </button>
+      </div>
+    }>
+      <TitaniumIntro onComplete={completeIntro} />
+    </Suspense>
         )}
       </AnimatePresence>
     </BrowserRouter>
   );
 }
+
 
 
 
