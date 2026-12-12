@@ -57,8 +57,8 @@ function PortfolioPages() {
         <motion.main
           key={location.pathname}
           className="luxury-page"
-          initial={reduced ? false : { opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={reduced ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
           exit={reduced ? {} : { opacity: 0 }}
           transition={{
             duration: reduced ? 0 : 0.25
@@ -146,6 +146,7 @@ export default function App() {
     </BrowserRouter>
   );
 }
+
 
 
 
