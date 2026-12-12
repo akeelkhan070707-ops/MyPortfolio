@@ -139,7 +139,7 @@ export default function Projects() {
               </div>
 
               <p className="text-xs text-gray-400 mt-4">
-                Authenticated demo. Access available on request.
+                No account required. Explore the live dashboard with secure, read-only guest access.
                 Free-tier backend may require a short startup delay.
               </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -221,4 +221,5 @@ export default function Projects() {
     </section>
   );
 }
+
 
