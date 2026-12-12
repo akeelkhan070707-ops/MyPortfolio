@@ -289,3 +289,190 @@
     transform: none !important;
   }
 }
+
+/* TITANIUM NEURAL NEXUS */
+
+.core-skills-page {
+  overflow: hidden;
+}
+
+.core-heading {
+  padding: 12px 0;
+}
+
+.core-layout {
+  position: relative;
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1.55fr)
+    minmax(0, 1fr);
+  gap: 24px;
+}
+
+.core-column {
+  gap: 22px;
+  position: relative;
+  z-index: 2;
+}
+
+.core-module {
+  position: relative;
+  border: 0;
+  border-bottom: 1px solid #dde7f330;
+  border-radius: 0;
+  padding: 18px 0;
+  background: transparent;
+}
+
+.core-module:hover,
+.core-module.core-active {
+  background: linear-gradient(
+    90deg,
+    #dde7f310,
+    transparent
+  );
+  border-bottom-color: #dde7f3;
+  transform: none;
+}
+
+.core-module-heading strong {
+  font-family: var(--tn-heading);
+  font-size: clamp(14px, 1.3vw, 20px);
+  font-weight: 500;
+}
+
+.core-module-heading svg {
+  width: 25px;
+  height: 25px;
+}
+
+.core-module-heading > span {
+  letter-spacing: 2px;
+}
+
+.core-tags {
+  gap: 7px 12px;
+  padding-left: 35px;
+}
+
+.core-tags span {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  padding: 2px 0;
+  font-size: 11px;
+  color: var(--tn-muted);
+}
+
+.core-tags span::before {
+  content: "";
+  width: 3px;
+  height: 3px;
+  background: #a9b7c9;
+  margin-right: 6px;
+}
+
+.core-active .core-tags span {
+  color: var(--tn-white);
+}
+
+.core-center {
+  position: relative;
+}
+
+.core-halo {
+  inset: -15%;
+  background: radial-gradient(
+    ellipse at center,
+    #dde7f318,
+    #a9b7c906 45%,
+    transparent 70%
+  );
+}
+
+.core-canvas {
+  height: clamp(330px, 50svh, 540px);
+  cursor: grab;
+}
+
+.core-canvas:active {
+  cursor: grabbing;
+}
+
+.core-status h2 {
+  font-size: clamp(20px, 2vw, 32px);
+  font-weight: 500;
+}
+
+.core-status p {
+  letter-spacing: .3px;
+}
+
+@media (min-width: 1101px) {
+  .core-module::after {
+    content: "";
+    position: absolute;
+    width: 55px;
+    height: 1px;
+    top: 50%;
+    background: linear-gradient(
+      90deg,
+      #a9b7c950,
+      transparent
+    );
+    pointer-events: none;
+  }
+
+  .core-column:first-child .core-module::after {
+    left: 100%;
+  }
+
+  .core-column:last-child .core-module::after {
+    right: 100%;
+    transform: rotate(180deg);
+  }
+
+  .core-module.core-active::after {
+    background: linear-gradient(
+      90deg,
+      #ffffff,
+      #a9b7c940
+    );
+    box-shadow: 0 0 10px #dde7f340;
+  }
+}
+
+@media (min-width: 1101px) and (max-height: 800px) {
+  .core-column {
+    gap: 12px;
+  }
+
+  .core-module {
+    padding: 12px 0;
+  }
+
+  .core-canvas {
+    height: 340px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .core-layout {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .core-canvas {
+    height: 350px;
+  }
+}
+
+@media (max-width: 650px) {
+  .core-layout {
+    grid-template-columns: minmax(0,1fr);
+  }
+
+  .core-canvas {
+    height: 300px;
+  }
+}
+

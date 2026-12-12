@@ -110,15 +110,15 @@ export default function ObsidianSkills() {
           <IntelligenceCore active={active} />
 
           <div className="core-status">
-            <span>FIG. 03 / INTELLIGENCE CORE</span>
+            <span>FIG. 03 / NEURAL NEXUS</span>
 
             <h2>
               {active >= 0
                 ? skills[active].title
-                : "Connected intelligence."}
+                : "Everything is connected."}
             </h2>
 
-            <p>Select a discipline to activate its layer.</p>
+            <p>Drag to explore. Select a discipline to activate its ring.</p>
           </div>
         </div>
 
@@ -140,3 +140,4 @@ export default function ObsidianSkills() {
     </section>
   );
 }
+

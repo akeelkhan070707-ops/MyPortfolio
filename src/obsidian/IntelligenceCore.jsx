@@ -1,6 +1,10 @@
 ﻿import { Component, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Environment, Lightformer, RoundedBox } from "@react-three/drei";
+import {
+  Environment,
+  Lightformer,
+  OrbitControls
+} from "@react-three/drei";
 import { useReducedMotion } from "framer-motion";
 import * as THREE from "three";
 
@@ -13,44 +17,95 @@ class CoreBoundary extends Component {
 
   render() {
     return this.state.failed
-      ? <div className="core-fallback">INTELLIGENCE CORE</div>
+      ? <div className="core-fallback">NEURAL NEXUS</div>
       : this.props.children;
   }
 }
 
-function Processor({ active, reduced }) {
-  const group = useRef();
-  const rings = useRef();
-  const layers = useRef();
+function MechanicalRing({ index, active, reduced }) {
+  const ring = useRef();
+  const radius = 1.65 + index * 0.16;
+  const selected = active === index;
 
   useFrame((state, delta) => {
-    if (reduced) return;
+    if (!ring.current || reduced) return;
 
     const dt = Math.min(delta, 0.05);
-    const t = state.clock.elapsedTime;
 
-    if (group.current) {
-      group.current.rotation.y += dt * 0.16;
-      group.current.rotation.x = THREE.MathUtils.lerp(
-        group.current.rotation.x,
-        state.pointer.y * 0.18,
-        0.04
-      );
-    }
+    ring.current.rotation.z +=
+      dt * (index % 2 ? -1 : 1) *
+      (selected ? 0.65 : 0.12 + index * 0.025);
 
-    rings.current?.children.forEach((ring, i) => {
-      ring.rotation.z += dt * (i % 2 ? -0.16 : 0.12);
-    });
+    const scale = selected ? 1.12 : 1;
 
-    layers.current?.children.forEach((layer, i) => {
-      layer.position.y = THREE.MathUtils.lerp(
-        layer.position.y,
-        (i - 2.5) * 0.48 +
-        Math.sin(t + i * 0.6) * 0.045 +
-        (active === i ? 0.13 : 0),
-        0.06
-      );
-    });
+    ring.current.scale.lerp(
+      new THREE.Vector3(scale, scale, scale),
+      1 - Math.exp(-5 * dt)
+    );
+  });
+
+  return (
+    <group
+      rotation={[
+        Math.PI / 2 + index * 0.42,
+        index * 0.63,
+        index * 0.25
+      ]}
+    >
+      <group
+        ref={ring}
+        scale={reduced && selected ? 1.12 : 1}
+      >
+        <mesh>
+          <torusGeometry args={[radius, 0.045, 12, 128]} />
+          <meshPhysicalMaterial
+            color="#dde7f3"
+            metalness={1}
+            roughness={0.19}
+            clearcoat={0.8}
+          />
+        </mesh>
+
+        {Array.from({ length: 6 }, (_, j) => (
+          <group
+            key={j}
+            rotation={[0, 0, j * Math.PI / 3]}
+          >
+            <mesh>
+              <torusGeometry
+                args={[radius, 0.11, 10, 20, 0.68]}
+              />
+              <meshPhysicalMaterial
+                color={selected ? "#f5f7fa" : "#a9b7c9"}
+                metalness={0.95}
+                roughness={0.24}
+                clearcoat={0.6}
+              />
+            </mesh>
+
+            <mesh position={[radius, 0, 0]}>
+              <sphereGeometry args={[0.075, 16, 16]} />
+              <meshStandardMaterial
+                color="#dde7f3"
+                emissive="#dde7f3"
+                emissiveIntensity={selected ? 2.5 : 0.4}
+              />
+            </mesh>
+          </group>
+        ))}
+      </group>
+    </group>
+  );
+}
+
+function Nexus({ active, reduced }) {
+  const core = useRef();
+
+  useFrame((state, delta) => {
+    if (!core.current || reduced) return;
+
+    core.current.rotation.y += delta * 0.18;
+    core.current.rotation.x += delta * 0.08;
   });
 
   return (
@@ -59,106 +114,67 @@ function Processor({ active, reduced }) {
 
       <directionalLight
         position={[5, 7, 6]}
-        intensity={2}
-        color="#dde7f3"
+        intensity={3}
+        color="#f5f7fa"
       />
 
       <Environment resolution={128}>
         <Lightformer
-          intensity={6}
-          position={[0, 5, 3]}
-          scale={[8, 4, 1]}
+          intensity={7}
+          position={[0, 6, 3]}
+          scale={[8, 5, 1]}
         />
         <Lightformer
           intensity={5}
-          position={[-5, 0, 2]}
-          scale={[3, 8, 1]}
+          position={[-5, 1, 3]}
+          scale={[3, 9, 1]}
         />
         <Lightformer
-          intensity={3}
-          position={[5, 3, -3]}
-          scale={[4, 7, 1]}
+          intensity={4}
+          position={[5, 3, -4]}
+          scale={[5, 8, 1]}
         />
       </Environment>
 
-      <group ref={group} rotation={[0, 0.45, 0]}>
+      <group ref={core}>
+        <mesh>
+          <icosahedronGeometry args={[1.05, 1]} />
+          <meshPhysicalMaterial
+            color="#a9b7c9"
+            metalness={1}
+            roughness={0.13}
+            clearcoat={1}
+          />
+        </mesh>
 
-        <group ref={layers}>
-          {Array.from({ length: 6 }, (_, i) => (
-            <group
-              key={i}
-              position={[0, (i - 2.5) * 0.48, 0]}
-            >
-              <RoundedBox
-                args={[2.5, 0.12, 2.5]}
-                radius={0.035}
-                smoothness={2}
-              >
-                <meshPhysicalMaterial
-                  color={active === i ? "#f5f7fa" : "#a9b7c9"}
-                  metalness={0.92}
-                  roughness={0.23}
-                  clearcoat={0.7}
-                />
-              </RoundedBox>
-
-              <RoundedBox
-                position={[0, 0.1, 0]}
-                args={[1.5, 0.08, 1.5]}
-                radius={0.025}
-                smoothness={2}
-              >
-                <meshStandardMaterial
-                  color="#181c24"
-                  metalness={0.8}
-                  roughness={0.25}
-                  emissive="#dde7f3"
-                  emissiveIntensity={active === i ? 0.8 : 0}
-                />
-              </RoundedBox>
-
-              {Array.from({ length: 8 }, (_, j) => (
-                <group key={j}>
-                  <mesh position={[(j - 3.5) * 0.26, 0.085, 1.04]}>
-                    <boxGeometry args={[0.09, 0.025, 0.3]} />
-                    <meshStandardMaterial
-                      color="#dde7f3"
-                      metalness={0.7}
-                      roughness={0.25}
-                    />
-                  </mesh>
-
-                  <mesh position={[(j - 3.5) * 0.26, 0.085, -1.04]}>
-                    <boxGeometry args={[0.09, 0.025, 0.3]} />
-                    <meshStandardMaterial
-                      color="#dde7f3"
-                      metalness={0.7}
-                      roughness={0.25}
-                    />
-                  </mesh>
-                </group>
-              ))}
-            </group>
-          ))}
-        </group>
-
-        <group ref={rings}>
-          {[0, 1, 2].map((i) => (
-            <mesh
-              key={i}
-              rotation={[Math.PI / 2 + i * 0.45, i * 0.6, 0]}
-            >
-              <torusGeometry args={[2.15 + i * 0.22, 0.018, 8, 96]} />
-              <meshStandardMaterial
-                color="#a9b7c9"
-                metalness={0.9}
-                roughness={0.2}
-              />
-            </mesh>
-          ))}
-        </group>
-
+        <mesh>
+          <icosahedronGeometry args={[1.065, 1]} />
+          <meshBasicMaterial
+            color="#dde7f3"
+            wireframe
+            transparent
+            opacity={0.25}
+          />
+        </mesh>
       </group>
+
+      {Array.from({ length: 6 }, (_, index) => (
+        <MechanicalRing
+          key={index}
+          index={index}
+          active={active}
+          reduced={reduced}
+        />
+      ))}
+
+      <OrbitControls
+        enableZoom={false}
+        enablePan={false}
+        enableDamping={!reduced}
+        dampingFactor={0.08}
+        autoRotate={!reduced}
+        autoRotateSpeed={0.35}
+      />
     </>
   );
 }
@@ -170,13 +186,13 @@ export default function IntelligenceCore({ active }) {
     <div className="core-canvas" aria-hidden="true">
       <CoreBoundary>
         <Canvas
-          camera={{ position: [4, 3, 7], fov: 43 }}
+          camera={{ position: [0, 1, 8.8], fov: 42 }}
           dpr={[1, 1.25]}
           frameloop={reduced ? "demand" : "always"}
           gl={{ antialias: true, alpha: true }}
-          fallback={<div className="core-fallback">INTELLIGENCE CORE</div>}
+          fallback={<div className="core-fallback">NEURAL NEXUS</div>}
         >
-          <Processor active={active} reduced={reduced} />
+          <Nexus active={active} reduced={reduced} />
         </Canvas>
       </CoreBoundary>
     </div>
