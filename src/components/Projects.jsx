@@ -43,7 +43,7 @@ const technologies = [
   "Scikit-learn",
   "WebSockets",
   "Tailwind CSS",
-  "JWT"
+  "JWT", "Vercel", "Render", "MongoDB Atlas"
 ];
 
 export default function Projects() {
@@ -88,7 +88,7 @@ export default function Projects() {
 
             <span className="flex items-center gap-2 text-green-400 text-xs border border-green-500/20 bg-green-500/10 rounded-full px-4 py-2">
               <CheckCircle2 size={14} />
-              Functional Prototype
+              Cloud-Deployed Prototype
             </span>
           </div>
 
@@ -127,6 +127,21 @@ export default function Projects() {
               </div>
             </div>
 
+              <div className="flex flex-wrap gap-4 mt-8">
+                <a
+                  href="https://cyber-twin-nine.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 hover:bg-red-700 px-6 py-3 text-sm font-semibold text-white transition-all hover:shadow-lg hover:shadow-red-600/30"
+                >
+                  Live Demo &#8599;
+                </a>
+              </div>
+
+              <p className="text-xs text-gray-400 mt-4">
+                Authenticated demo. Access available on request.
+                Free-tier backend may require a short startup delay.
+              </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {features.map((feature) => {
                 const Icon = feature.icon;
@@ -172,7 +187,7 @@ export default function Projects() {
             <p className="text-xs text-gray-500 mt-5 leading-relaxed">
               Results measured using synthetic IoT datasets and local
               performance benchmarks. Physical hardware validation
-              and public cloud deployment remain pending.
+              remains pending. Cloud deployment and initial access-control tests are complete.
             </p>
           </div>
         </motion.article>
@@ -206,3 +221,4 @@ export default function Projects() {
     </section>
   );
 }
+
