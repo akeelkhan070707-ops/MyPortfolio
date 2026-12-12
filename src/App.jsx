@@ -18,7 +18,7 @@ import {
 
 import Navbar from "./components/Navbar";
 
-const TitaniumIntro = lazy(() => import("./obsidian/shatter/ShatterIntro"));
+const TitaniumIntro = lazy(() => import("./obsidian/dimension/DimensionIntro"));
 
 const Home = lazy(() => import("./obsidian/ObsidianHome"));
 const About = lazy(() => import("./obsidian/ObsidianAbout"));
@@ -101,7 +101,7 @@ export default function App() {
   const [showIntro, setShowIntro] = useState(() => {
     try {
       return window.location.pathname === "/" &&
-        sessionStorage.getItem("titanium-shatter-v1-seen") !== "true" &&
+        sessionStorage.getItem("titanium-dimension-v1-seen") !== "true" &&
         !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     } catch {
       return false;
@@ -110,7 +110,7 @@ export default function App() {
 
   const completeIntro = useCallback(() => {
     try {
-      sessionStorage.setItem("titanium-shatter-v1-seen", "true");
+      sessionStorage.setItem("titanium-dimension-v1-seen", "true");
     } catch {
       // Continue when browser storage is unavailable.
     }
@@ -148,6 +148,7 @@ export default function App() {
     </BrowserRouter>
   );
 }
+
 
 
 

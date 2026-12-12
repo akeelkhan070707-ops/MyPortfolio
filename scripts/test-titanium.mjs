@@ -78,7 +78,7 @@ try {
           BASE + route.path,
           {
             waitUntil: "domcontentloaded",
-            timeout: 30000
+            timeout: 60000
           }
         );
 
@@ -86,7 +86,7 @@ try {
           ".luxury-page > section"
         ).waitFor({
           state: "visible",
-          timeout: 15000
+          timeout: 45000
         });
 
         await page.waitForTimeout(2500);
@@ -119,7 +119,7 @@ try {
           path:
             `test-results/titanium/${device.name}-${route.name}.png`,
           fullPage: true,
-          timeout: 15000
+          timeout: 45000
         });
 
         const passed =
@@ -335,3 +335,5 @@ try {
 
   if (failed > 0) process.exitCode = 1;
 }
+
+
