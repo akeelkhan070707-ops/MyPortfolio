@@ -48,9 +48,9 @@ export default function ObsidianAbout() {
 
       <motion.div
         className="dimension-content"
-        initial={reduced ? false : { opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: reduced ? 0 : 0.8 }}
+        initial={reduced ? false : { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: reduced ? 0 : 0.35 }}
       >
         <div className="dimension-intro">
           <p className="dimension-label">
@@ -138,3 +138,4 @@ export default function ObsidianAbout() {
     </section>
   );
 }
+

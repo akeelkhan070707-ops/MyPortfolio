@@ -942,3 +942,9 @@ body {
   }
 }
 
+
+/* Stable navigation viewport */
+html {
+  scrollbar-gutter: stable;
+}
+

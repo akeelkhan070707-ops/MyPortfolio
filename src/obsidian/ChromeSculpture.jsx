@@ -1,8 +1,12 @@
-﻿import { Component, useRef, useState, useEffect } from "react";
+﻿import { Component, useRef, useState, useEffect, useLayoutEffect, useMemo } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Environment, Lightformer, MeshReflectorMaterial, RoundedBox } from "@react-three/drei";
+import { Environment, Lightformer, MeshReflectorMaterial } from "@react-three/drei";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { useReducedMotion } from "framer-motion";
 import * as THREE from "three";
+
+const FRAME_COUNT = 12;
+const INSTANCE_COUNT = FRAME_COUNT * 4;
 
 class PortalBoundary extends Component {
   state = { failed: false };
@@ -18,21 +22,90 @@ class PortalBoundary extends Component {
   }
 }
 
-function PortalScene({ reduced }) {
-  const frames = useRef();
+function InstancedPortal({ reduced, paused }) {
+  const beams = useRef();
+  const strips = useRef();
+
+  const positions = useRef(
+    Array.from({ length: FRAME_COUNT }, (_, i) => 3 - i * 3)
+  );
+
+  const dummy = useMemo(() => new THREE.Object3D(), []);
+
+  const beamGeometry = useMemo(
+    () => new RoundedBoxGeometry(0.28, 5.5, 0.55, 2, 0.06),
+    []
+  );
+
+  useEffect(() => {
+    return () => beamGeometry.dispose();
+  }, [beamGeometry]);
+
+  function updateInstances() {
+    if (!beams.current || !strips.current) return;
+
+    for (let i = 0; i < FRAME_COUNT; i++) {
+      const z = positions.current[i];
+
+      for (let j = 0; j < 4; j++) {
+        const index = i * 4 + j;
+        const horizontal = j >= 2;
+        const side = j % 2 === 0 ? -1 : 1;
+
+        dummy.position.set(
+          horizontal ? 0 : side * 2.65,
+          horizontal ? -side * 2.65 : 0,
+          z
+        );
+
+        dummy.rotation.set(
+          0,
+          0,
+          horizontal ? Math.PI / 2 : 0
+        );
+
+        dummy.scale.set(1, 1, 1);
+        dummy.updateMatrix();
+
+        beams.current.setMatrixAt(index, dummy.matrix);
+
+        dummy.position.set(
+          horizontal ? 0 : side * 2.47,
+          horizontal ? -side * 2.47 : 0,
+          z + 0.29
+        );
+
+        dummy.updateMatrix();
+
+        strips.current.setMatrixAt(index, dummy.matrix);
+      }
+    }
+
+    beams.current.instanceMatrix.needsUpdate = true;
+    strips.current.instanceMatrix.needsUpdate = true;
+  }
+
+  useLayoutEffect(() => {
+    beams.current.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    strips.current.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+
+    updateInstances();
+  }, []);
 
   useFrame((state, delta) => {
-    if (reduced) return;
+    if (reduced || paused) return;
 
     const dt = Math.min(delta, 0.05);
 
-    frames.current?.children.forEach((frame) => {
-      frame.position.z += dt * 0.65;
+    for (let i = 0; i < FRAME_COUNT; i++) {
+      positions.current[i] += dt * 0.65;
 
-      if (frame.position.z > 6) {
-        frame.position.z -= 36;
+      if (positions.current[i] > 6) {
+        positions.current[i] -= 36;
       }
-    });
+    }
+
+    updateInstances();
 
     state.camera.position.x = THREE.MathUtils.lerp(
       state.camera.position.x,
@@ -49,6 +122,35 @@ function PortalScene({ reduced }) {
     state.camera.lookAt(0, 0, -12);
   });
 
+  return (
+    <>
+      <instancedMesh
+        ref={beams}
+        args={[beamGeometry, undefined, INSTANCE_COUNT]}
+        frustumCulled={false}
+      >
+        <meshPhysicalMaterial
+          color="#a9b7c9"
+          metalness={0.95}
+          roughness={0.19}
+          clearcoat={1}
+          envMapIntensity={1.5}
+        />
+      </instancedMesh>
+
+      <instancedMesh
+        ref={strips}
+        args={[undefined, undefined, INSTANCE_COUNT]}
+        frustumCulled={false}
+      >
+        <boxGeometry args={[0.025, 4.95, 0.025]} />
+        <meshBasicMaterial color="#e4efff" />
+      </instancedMesh>
+    </>
+  );
+}
+
+function PortalScene({ reduced, paused }) {
   return (
     <>
       <color attach="background" args={["#08090c"]} />
@@ -75,54 +177,14 @@ function PortalScene({ reduced }) {
         />
       </Environment>
 
-      <group ref={frames}>
-        {Array.from({ length: 12 }, (_, i) => (
-          <group key={i} position={[0, 0, 3 - i * 3]}>
-
-            {[
-              [-2.65, 0, 0, 0.28, 5.5, 0.55],
-              [2.65, 0, 0, 0.28, 5.5, 0.55],
-              [0, 2.65, 0, 5.5, 0.28, 0.55],
-              [0, -2.65, 0, 5.5, 0.28, 0.55]
-            ].map(([x,y,z,w,h,d], j) => (
-              <RoundedBox
-                key={j}
-                args={[w,h,d]}
-                position={[x,y,z]}
-                radius={0.06}
-                smoothness={2}
-              >
-                <meshPhysicalMaterial
-                  color="#a9b7c9"
-                  metalness={0.95}
-                  roughness={0.19}
-                  clearcoat={1}
-                  envMapIntensity={1.5}
-                />
-              </RoundedBox>
-            ))}
-
-            {[
-              [-2.47, 0, 0.29, 0.025, 4.95],
-              [2.47, 0, 0.29, 0.025, 4.95],
-              [0, 2.47, 0.29, 4.95, 0.025],
-              [0, -2.47, 0.29, 4.95, 0.025]
-            ].map(([x,y,z,w,h], j) => (
-              <mesh key={j} position={[x,y,z]}>
-                <boxGeometry args={[w,h,0.025]} />
-                <meshBasicMaterial color="#e4efff" />
-              </mesh>
-            ))}
-
-          </group>
-        ))}
-      </group>
+      <InstancedPortal reduced={reduced} paused={paused} />
 
       <mesh
         rotation={[-Math.PI / 2, 0, 0]}
         position={[0, -2.81, -12]}
       >
         <planeGeometry args={[60, 100]} />
+
         <MeshReflectorMaterial
           color="#141820"
           resolution={128}
@@ -146,7 +208,7 @@ export default function ChromeSculpture() {
     const update = () => {
       setPaused(
         document.hidden ||
-        Boolean(document.querySelector("[inert]"))
+        (Boolean(document.querySelector("[inert]")) && !document.querySelector(".fourth-dimension-reveal"))
       );
     };
 
@@ -157,7 +219,7 @@ export default function ChromeSculpture() {
     observer.observe(document.body, {
       subtree: true,
       attributes: true,
-      attributeFilter: ["inert"]
+      attributeFilter: ["inert", "class"]
     });
 
     document.addEventListener("visibilitychange", update);
@@ -183,11 +245,10 @@ export default function ChromeSculpture() {
           gl={{ antialias: true }}
           fallback={<div className="portal-fallback" />}
         >
-          <PortalScene reduced={reduced} />
+          <PortalScene reduced={reduced} paused={paused} />
         </Canvas>
       </PortalBoundary>
     </div>
   );
 }
-
 

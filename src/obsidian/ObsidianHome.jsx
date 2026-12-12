@@ -9,11 +9,11 @@ export default function ObsidianHome() {
   const reduced = useReducedMotion();
 
   const reveal = (delay = 0) => ({
-    initial: reduced ? false : { opacity: 0, y: 22 },
-    animate: { opacity: 1, y: 0 },
+    initial: reduced ? false : { opacity: 0 },
+    animate: { opacity: 1 },
     transition: {
-      duration: reduced ? 0 : 0.85,
-      delay: reduced ? 0 : delay,
+      duration: reduced ? 0 : 0.35,
+      delay: 0,
       ease: [0.22, 1, 0.36, 1]
     }
   });
@@ -134,5 +134,6 @@ export default function ObsidianHome() {
     </section>
   );
 }
+
 
 
