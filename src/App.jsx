@@ -16,7 +16,7 @@ import {
 
 import Navbar from "./components/Navbar";
 
-const Home = lazy(() => import("./components/Home"));
+const Home = lazy(() => import("./obsidian/ObsidianHome"));
 const About = lazy(() => import("./components/About"));
 const Skills = lazy(() => import("./components/Skills"));
 const Projects = lazy(() => import("./components/Projects"));
@@ -98,5 +98,6 @@ export default function App() {
     </BrowserRouter>
   );
 }
+
 
 
