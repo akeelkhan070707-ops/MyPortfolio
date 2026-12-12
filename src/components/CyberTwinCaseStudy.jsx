@@ -1,4 +1,5 @@
-﻿import { motion, useReducedMotion } from "framer-motion";
+﻿import "./CyberTwinCaseStudy.css";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   Shield, Brain, Cpu, Activity, Database,
   Layers3, Server, Monitor, ArrowDown
@@ -48,23 +49,15 @@ export default function Projects() {
     <section className="relative bg-[#05030a] px-6 md:px-16 py-24">
       <div className="max-w-7xl mx-auto">
 
-        <motion.header {...reveal}>
-          <p className="text-violet-400 text-xs tracking-[5px]">
-            02 / SELECTED ENGINEERING WORK
-          </p>
+        <header className="blueprint-navigation">
+  <a href="/projects">
+    <span>←</span> Back to projects
+  </a>
+  <span>ENGINEERING BLUEPRINT / 001</span>
+  <span>2026</span>
+</header>
 
-          <h2 className="text-5xl md:text-8xl font-black tracking-tight mt-6">
-            Ideas into
-            <span className="block text-violet-400">reality.</span>
-          </h2>
-
-          <p className="text-gray-400 mt-6 max-w-xl leading-relaxed">
-            Exploring complex engineering challenges through
-            practical software and intelligent connected systems.
-          </p>
-        </motion.header>
-
-        <article className="mt-20">
+        <article className="blueprint-article">
 
           <motion.div {...reveal}
             className="border-t border-violet-500/20 pt-10">
@@ -290,3 +283,4 @@ export default function Projects() {
     </section>
   );
 }
+
