@@ -118,3 +118,30 @@ body,
     background: #08090cf5 !important;
   }
 }
+
+/* TITANIUM NOIR - UNIFIED ENVIRONMENT */
+
+.luxury-portfolio {
+  background: #08090c !important;
+}
+
+.luxury-portfolio .aurora-environment {
+  display: none !important;
+}
+
+.luxury-portfolio .obsidian-home,
+.luxury-portfolio .identity-page,
+.luxury-portfolio .core-skills-page {
+  background:
+    radial-gradient(
+      ellipse at 72% 45%,
+      rgba(169,183,201,.10),
+      transparent 55%
+    ),
+    #08090c !important;
+}
+
+.luxury-portfolio .titanium-header {
+  background: transparent !important;
+}
+

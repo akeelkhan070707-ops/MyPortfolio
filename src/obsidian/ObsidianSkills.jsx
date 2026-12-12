@@ -94,7 +94,7 @@ export default function ObsidianSkills() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: reduced ? 0 : 0.7 }}
       >
-        <h1>Engineered <span>to evolve.</span></h1>
+        <h1>Beyond <span>capabilities.</span></h1>
         <p>Technologies I work with. Capabilities I continue to develop.</p>
       </motion.header>
 
@@ -110,15 +110,15 @@ export default function ObsidianSkills() {
           <IntelligenceCore active={active} />
 
           <div className="core-status">
-            <span>FIG. 03 / NEURAL NEXUS</span>
+            <span>FIG. 03 / SPATIAL INTELLIGENCE</span>
 
             <h2>
               {active >= 0
                 ? skills[active].title
-                : "Everything is connected."}
+                : "Intelligence in motion."}
             </h2>
 
-            <p>Drag to explore. Select a discipline to activate its ring.</p>
+            <p>Drag to explore. Select a discipline to transform the architecture.</p>
           </div>
         </div>
 
@@ -140,4 +140,5 @@ export default function ObsidianSkills() {
     </section>
   );
 }
+
 

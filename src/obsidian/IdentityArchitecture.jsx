@@ -138,8 +138,8 @@ function World({ reduced, active }) {
 
   return (
     <>
-      <color attach="background" args={["#252d38"]} />
-      <fog attach="fog" args={["#252d38", 25, 80]} />
+      <color attach="background" args={["#08090c"]} />
+      <fog attach="fog" args={["#08090c", 25, 80]} />
 
       <ambientLight intensity={1.1} />
      <directionalLight position={[5, 10, 8]} intensity={2.5} color="#e4efff" />
@@ -221,7 +221,7 @@ function World({ reduced, active }) {
         <planeGeometry args={[100, 100]} />
         <MeshReflectorMaterial
           resolution={256}
-          color="#39434f"
+          color="#141820"
           mirror={0.65}
           mixBlur={1}
           mixStrength={0.8}
@@ -254,5 +254,6 @@ export default function IdentityArchitecture({ active }) {
     </div>
   );
 }
+
 
 
