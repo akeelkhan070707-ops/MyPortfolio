@@ -21,6 +21,7 @@ const Home = lazy(() => import("./obsidian/ObsidianHome"));
 const About = lazy(() => import("./obsidian/ObsidianAbout"));
 const Skills = lazy(() => import("./obsidian/ObsidianSkills"));
 const Projects = lazy(() => import("./components/Projects"));
+const CyberTwinCaseStudy = lazy(() => import("./components/CyberTwinCaseStudy"));
 const Contact = lazy(() => import("./components/Contact"));
 
 function PageLoader() {
@@ -75,6 +76,7 @@ function PortfolioPages() {
               <Route path="/skills" element={<Skills />} />
 
               <Route path="/projects" element={<Projects />} />
+              <Route path="/projects/cybertwin" element={<CyberTwinCaseStudy />} />
 
               <Route path="/contact" element={<Contact />} />
 
@@ -99,6 +101,7 @@ export default function App() {
     </BrowserRouter>
   );
 }
+
 
 
 
