@@ -483,3 +483,86 @@
   }
 }
 
+
+/* TITANIUM MORPH */
+
+.core-halo {
+  inset: -25%;
+  background: radial-gradient(
+    ellipse,
+    #a9b7c91f,
+    #181c2425 45%,
+    transparent 72%
+  );
+}
+
+.core-status h2 {
+  font-family: var(--tn-heading);
+  font-size: clamp(20px,1.8vw,30px);
+  letter-spacing: -.045em;
+}
+
+.core-status > span {
+  letter-spacing: 4px;
+}
+
+@media (min-width: 1101px) {
+  .core-canvas {
+    width: 120%;
+    margin-left: -10%;
+    height: clamp(300px,46svh,460px);
+  }
+
+  .core-column {
+    gap: 16px;
+  }
+
+  .core-module {
+    padding: 12px 8px;
+  }
+}
+
+
+/* TITANIUM MORPH - UNIFIED CINEMATIC BACKGROUND */
+
+.luxury-portfolio .luxury-page > .core-skills-page {
+  background:
+    radial-gradient(
+      ellipse at 65% 55%,
+      rgba(169,183,201,.12),
+      transparent 60%
+    ),
+    linear-gradient(
+      115deg,
+      #08090c 15%,
+      #101217 50%,
+      #181c24 100%
+    ) !important;
+}
+
+.core-skills-page .core-halo {
+  background: radial-gradient(
+    ellipse,
+    rgba(169,183,201,.08),
+    transparent 70%
+  );
+}
+
+.core-skills-page .core-module,
+.core-skills-page .core-status,
+.core-skills-page .core-canvas {
+  background: transparent;
+}
+
+.core-skills-page .core-module.core-active {
+  background: linear-gradient(
+    90deg,
+    rgba(221,231,243,.10),
+    transparent
+  );
+}
+
+.luxury-portfolio:has(.core-skills-page) .titanium-header {
+  background: transparent !important;
+}
+

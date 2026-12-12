@@ -110,15 +110,15 @@ export default function ObsidianSkills() {
           <IntelligenceCore active={active} />
 
           <div className="core-status">
-            <span>FIG. 03 / SPATIAL INTELLIGENCE</span>
+            <span>FIG. 03 / TITANIUM MORPH</span>
 
             <h2>
               {active >= 0
                 ? skills[active].title
-                : "Intelligence in motion."}
+                : "One architecture. Infinite possibilities."}
             </h2>
 
-            <p>Drag to explore. Select a discipline to transform the architecture.</p>
+            <p>Select a discipline. Witness the transformation.</p>
           </div>
         </div>
 
@@ -140,5 +140,6 @@ export default function ObsidianSkills() {
     </section>
   );
 }
+
 
 
