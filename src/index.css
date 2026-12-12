@@ -858,3 +858,87 @@ body {
   }
 }
 
+
+/* Connected Intelligence Reactor */
+
+.technology-center {
+  --reactor-accent: inherit;
+}
+
+.technology-halo {
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--reactor-accent) 30%, transparent),
+    transparent 68%
+  );
+}
+
+.technology-label {
+  color: var(--reactor-accent);
+  transition: color 0.4s ease;
+}
+
+.luxury-skill-card.reactor-active {
+  border-color: var(--reactor-accent);
+  box-shadow:
+    0 0 28px color-mix(
+      in srgb,
+      var(--reactor-accent) 18%,
+      transparent
+    ),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.reactor-active .skill-icon {
+  color: var(--reactor-accent);
+}
+
+.skill-perspective {
+  position: relative;
+  outline-offset: 4px;
+  border-radius: 16px;
+}
+
+.skill-perspective:focus-visible {
+  outline: 2px solid #c4b5fd;
+}
+
+@media (min-width: 1024px) {
+  .technology-column .skill-perspective::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 20px;
+    height: 1px;
+    pointer-events: none;
+    opacity: 0;
+    background: var(--reactor-accent);
+    box-shadow: 0 0 12px var(--reactor-accent);
+    transition: opacity 0.3s;
+  }
+
+  .technology-column:first-child .skill-perspective::after {
+    left: 100%;
+  }
+
+  .technology-column:last-child .skill-perspective::after {
+    right: 100%;
+  }
+
+  .skill-perspective:has(.reactor-active)::after {
+    opacity: 1;
+    animation: reactor-signal 1.5s ease-in-out infinite;
+  }
+}
+
+@keyframes reactor-signal {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-perspective:has(.reactor-active)::after {
+    animation: none;
+  }
+}
+

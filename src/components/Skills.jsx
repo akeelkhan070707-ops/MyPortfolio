@@ -1,4 +1,5 @@
-﻿import TechnologyUniverse from "./TechnologyUniverse";
+﻿import { useState } from "react";
+import TechnologyUniverse from "./TechnologyUniverse";
 import {
   motion,
   useMotionValue,
@@ -74,7 +75,7 @@ const skills = [
   }
 ];
 
-function SkillCard({ item, index }) {
+function SkillCard({ item, index, active, onActivate }) {
   const Icon = item.icon;
   const reduced = useReducedMotion();
 
@@ -108,6 +109,11 @@ function SkillCard({ item, index }) {
   return (
     <motion.div
       className="skill-perspective"
+      onPointerEnter={() => onActivate(index)}
+      onFocus={() => onActivate(index)}
+      onBlur={() => onActivate(-1)}
+      onClick={() => onActivate(index)}
+      tabIndex={0}
       initial={reduced ? false : { opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{
@@ -115,10 +121,10 @@ function SkillCard({ item, index }) {
         delay: reduced ? 0 : index * 0.05
       }}
       onPointerMove={handleMove}
-      onPointerLeave={reset}
+      onPointerLeave={() => { reset(); onActivate(-1); }}
     >
       <motion.article
-        className="luxury-skill-card"
+        className={`luxury-skill-card ${active === index ? "reactor-active" : ""}`}
         style={reduced ? {} : { rotateX, rotateY }}
       >
         <div className="flex items-center justify-between">
@@ -149,8 +155,16 @@ function SkillCard({ item, index }) {
 }
 
 export default function Skills() {
+  const [active, setActive] = useState(-1);
+
+  const accents = [
+    "#a78bfa", "#60a5fa", "#22d3ee",
+    "#c084fc", "#818cf8", "#2dd4bf"
+  ];
+
+  const accent = accents[active] || "#a78bfa";
   return (
-    <section className="luxury-skills">
+    <section className="luxury-skills" style={{ "--reactor-accent": accent }}>
 
       <div className="luxury-skills-inner">
 
@@ -179,6 +193,8 @@ export default function Skills() {
                 key={item.title}
                 item={item}
                 index={index}
+                active={active}
+                onActivate={setActive}
               />
             ))}
           </div>
@@ -187,15 +203,15 @@ export default function Skills() {
             <div className="technology-halo" />
 
             <div className="technology-canvas">
-              <TechnologyUniverse />
+              <TechnologyUniverse active={active} />
             </div>
 
             <p className="technology-label">
-              TECHNOLOGY CORE
+              {active >= 0 ? skills[active].title.toUpperCase() : "TECHNOLOGY CORE"}
             </p>
 
             <p className="technology-description">
-              Connected disciplines. Intelligent systems.
+              {active >= 0 ? "Connected to technology core" : "Explore the connected disciplines"}
             </p>
           </div>
 
@@ -205,6 +221,8 @@ export default function Skills() {
                 key={item.title}
                 item={item}
                 index={index + 3}
+                active={active}
+                onActivate={setActive}
               />
             ))}
           </div>
@@ -224,4 +242,5 @@ export default function Skills() {
     </section>
   );
 }
+
 
