@@ -1,0 +1,86 @@
+﻿.fourth-dimension-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  overflow: hidden;
+  isolation: isolate;
+  background: transparent;
+}
+
+.fourth-dimension-backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      #252c37 0%,
+      #141820 30%,
+      #08090c 75%
+    );
+  opacity: 1;
+  transition: opacity 1.2s cubic-bezier(.22,1,.36,1);
+}
+
+.fourth-dimension-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+  transition: opacity 1.2s cubic-bezier(.22,1,.36,1);
+}
+
+.fourth-dimension-canvas canvas {
+  background: transparent !important;
+}
+
+.fourth-dimension-reveal .fourth-dimension-backdrop {
+  opacity: 0;
+}
+
+.fourth-dimension-reveal .fourth-dimension-canvas {
+  opacity: 0;
+}
+
+.fourth-dimension-skip {
+  position: absolute;
+  right: 5%;
+  bottom: 5%;
+  z-index: 10;
+  padding: 12px 20px;
+  border: 1px solid rgba(169,183,201,.2);
+  border-radius: 6px;
+  background: rgba(8,9,12,.6);
+  color: #a9b7c9;
+  font-family: "Manrope Variable", sans-serif;
+  font-size: 9px;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: color .2s, background .2s;
+}
+
+.fourth-dimension-skip:hover,
+.fourth-dimension-skip:focus-visible {
+  color: #ffffff;
+  background: #252a32;
+}
+
+.fourth-dimension-reveal .fourth-dimension-skip {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  .fourth-dimension-skip {
+    right: 20px;
+    bottom: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fourth-dimension-backdrop,
+  .fourth-dimension-canvas {
+    transition: none;
+  }
+}
+

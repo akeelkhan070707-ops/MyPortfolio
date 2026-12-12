@@ -1,133 +1,163 @@
-
-import {
-  useState,
-  useCallback,
-  useEffect,
-  lazy,
-  Suspense
-} from "react";
-
+﻿
+import "./obsidian/TitaniumTheme.css";
+import SignatureEffects from "./components/SignatureEffects";
+import AuroraBackground from "./components/AuroraBackground";
+import { lazy, Suspense, useLayoutEffect, useState, useCallback } from "react";
 import {
   BrowserRouter,
   Routes,
   Route,
+  Navigate,
   useLocation
 } from "react-router-dom";
-
-import { motion, AnimatePresence } from "framer-motion";
+import {
+  motion,
+  AnimatePresence,
+  useReducedMotion
+} from "framer-motion";
 
 import Navbar from "./components/Navbar";
-import LoadingScreen from "./components/LoadingScreen";
-import CinematicBackground from "./components/CinematicBackground";
 
-// LAZY LOADING
-const Home = lazy(() => import("./components/Home"));
-const About = lazy(() => import("./components/About"));
-const Skills = lazy(() => import("./components/Skills"));
+const TitaniumIntro = lazy(() => import("./obsidian/dimension/DimensionIntro"));
+
+const Home = lazy(() => import("./obsidian/ObsidianHome"));
+const About = lazy(() => import("./obsidian/ObsidianAbout"));
+const Skills = lazy(() => import("./obsidian/ObsidianSkills"));
 const Projects = lazy(() => import("./components/Projects"));
+const CyberTwinCaseStudy = lazy(() => import("./components/CyberTwinCaseStudy"));
 const Contact = lazy(() => import("./components/Contact"));
 
-// PAGE LOADING ANIMATION
 function PageLoader() {
   return (
-    <div className="min-h-[70vh] flex flex-col items-center justify-center">
+    <div className="min-h-[70svh] flex items-center justify-center">
+      <div
+        role="status"
+        aria-label="Loading page"
+        className="w-8 h-8 rounded-full border-2 border-violet-500/20 border-t-violet-400 motion-safe:animate-spin"
+      />
+    </div>
+  );
+}
 
-      <div className="w-12 h-12 rounded-full border-2 border-red-500/20 border-t-red-500 animate-spin" />
+function PortfolioPages() {
+  const location = useLocation();
+  const reduced = useReducedMotion();
 
-      <p className="text-red-500 text-xs tracking-[5px] mt-6">
-        LOADING
-      </p>
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [location.pathname]);
+
+  return (
+    <div className="luxury-portfolio"><SignatureEffects /><AuroraBackground />
+
+      <Navbar />
+
+      <AnimatePresence mode="wait" initial={false}>
+
+        <motion.main
+          key={location.pathname}
+          className="luxury-page"
+          initial={reduced ? false : { opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={reduced ? {} : { opacity: 0 }}
+          transition={{
+            duration: reduced ? 0 : 0.25
+          }}
+          onAnimationStart={() => {
+            window.scrollTo({ top: 0, behavior: "instant" });
+          }}
+        >
+
+          <Suspense fallback={<PageLoader />}>
+
+            <Routes location={location}>
+
+              <Route path="/" element={<Home />} />
+
+              <Route path="/about" element={<About />} />
+
+              <Route path="/skills" element={<Skills />} />
+
+              <Route path="/projects" element={<Projects />} />
+              <Route path="/projects/cybertwin" element={<CyberTwinCaseStudy />} />
+
+              <Route path="/contact" element={<Contact />} />
+
+              <Route path="*" element={<Navigate to="/" replace />} />
+
+            </Routes>
+
+          </Suspense>
+
+        </motion.main>
+
+      </AnimatePresence>
 
     </div>
   );
 }
 
-// ANIMATED ROUTES
-function AnimatedPages() {
-  const location = useLocation();
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [location.pathname]);
-
-  return (
-    <AnimatePresence mode="wait">
-
-      <motion.main
-        key={location.pathname}
-        initial={{ opacity: 0, scale: 0.98 }}
-        animate={{ opacity: 1, scale: 1 }}
-        exit={{ opacity: 0, scale: 1.02 }}
-        transition={{ duration: 0.4 }}
-        className="relative z-10"
-      >
-
-        <Suspense fallback={<PageLoader />}>
-
-          <Routes location={location}>
-
-            <Route path="/" element={<Home />} />
-
-            <Route path="/about" element={<About />} />
-
-            <Route path="/skills" element={<Skills />} />
-
-            <Route path="/projects" element={<Projects />} />
-
-            <Route path="/contact" element={<Contact />} />
-
-          </Routes>
-
-        </Suspense>
-
-      </motion.main>
-
-    </AnimatePresence>
-  );
-}
-
-// MAIN APPLICATION
 export default function App() {
-  const [loading, setLoading] = useState(true);
+  const [showIntro, setShowIntro] = useState(() => {
+    try {
+      return window.location.pathname === "/" &&
+        sessionStorage.getItem("titanium-dimension-v1-seen") !== "true" &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    } catch {
+      return false;
+    }
+  });
 
-  const finishLoading = useCallback(() => {
-    setLoading(false);
+  const completeIntro = useCallback(() => {
+    try {
+      sessionStorage.setItem("titanium-dimension-v1-seen", "true");
+    } catch {
+      // Continue when browser storage is unavailable.
+    }
+
+    setShowIntro(false);
   }, []);
 
   return (
     <BrowserRouter>
+      <div inert={showIntro}>
+        <PortfolioPages />
+      </div>
 
-      <AnimatePresence mode="wait">
-
-        {loading ? (
-
-          <LoadingScreen
-            key="loader"
-            onComplete={finishLoading}
-          />
-
-        ) : (
-
-          <motion.div
-            key="portfolio"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6 }}
-            className="relative min-h-screen text-white"
-          >
-
-            <CinematicBackground />
-
-            <Navbar />
-
-            <AnimatedPages />
-
-          </motion.div>
-
+      <AnimatePresence>
+        {showIntro && (
+          <Suspense fallback={
+      <div style={{
+        position: "fixed",
+        inset: 0,
+        zIndex: 99999,
+        background: "#08090c",
+        color: "#dde7f3",
+        display: "grid",
+        placeItems: "center"
+      }}>
+        <button onClick={completeIntro}>
+          Skip intro
+        </button>
+      </div>
+    }>
+      <TitaniumIntro onComplete={completeIntro} />
+    </Suspense>
         )}
-
       </AnimatePresence>
-
     </BrowserRouter>
   );
 }
+
+
+
+
+
+
+
+
+
+
+
+
+

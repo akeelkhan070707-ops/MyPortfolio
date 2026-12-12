@@ -1,18 +1,22 @@
-
-import { motion } from "framer-motion";
+﻿import { useState } from "react";
+import TechnologyUniverse from "./TechnologyUniverse";
 import {
-  Shield,
-  Code,
-  Cpu,
-  Globe,
-  Cloud,
-  Database
+  motion,
+  useMotionValue,
+  useSpring,
+  useTransform,
+  useReducedMotion
+} from "framer-motion";
+
+import {
+  Shield, Code2, Cpu, Globe, Cloud, Database
 } from "lucide-react";
 
 const skills = [
   {
     icon: Shield,
     title: "Cybersecurity",
+    number: "01",
     technologies: [
       "Cryptography",
       "Network Security",
@@ -21,18 +25,15 @@ const skills = [
     ]
   },
   {
-    icon: Code,
+    icon: Code2,
     title: "Programming",
-    technologies: [
-      "Python",
-      "C",
-      "Java",
-      "JavaScript"
-    ]
+    number: "02",
+    technologies: ["Python", "C", "Java", "JavaScript"]
   },
   {
     icon: Cpu,
     title: "IoT & Embedded Systems",
+    number: "03",
     technologies: [
       "STM32",
       "Sensors",
@@ -43,6 +44,7 @@ const skills = [
   {
     icon: Globe,
     title: "Web Development",
+    number: "04",
     technologies: [
       "React.js",
       "HTML",
@@ -54,18 +56,15 @@ const skills = [
   {
     icon: Cloud,
     title: "Cloud Computing",
+    number: "05",
     technologies: [
-      "AWS",
-      "EC2",
-      "VPC",
-      "Lambda",
-      "IAM",
-      "RDS"
+      "AWS", "EC2", "VPC", "Lambda", "IAM", "RDS"
     ]
   },
   {
     icon: Database,
     title: "Database & Tools",
+    number: "06",
     technologies: [
       "MongoDB",
       "Git",
@@ -76,126 +75,172 @@ const skills = [
   }
 ];
 
-export default function Skills() {
+function SkillCard({ item, index, active, onActivate }) {
+  const Icon = item.icon;
+  const reduced = useReducedMotion();
+
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+
+  const rotateX = useSpring(
+    useTransform(y, [-0.5, 0.5], [5, -5]),
+    { stiffness: 150, damping: 22 }
+  );
+
+  const rotateY = useSpring(
+    useTransform(x, [-0.5, 0.5], [-5, 5]),
+    { stiffness: 150, damping: 22 }
+  );
+
+  function handleMove(event) {
+    if (reduced || event.pointerType === "touch") return;
+
+    const rect = event.currentTarget.getBoundingClientRect();
+
+    x.set((event.clientX - rect.left) / rect.width - 0.5);
+    y.set((event.clientY - rect.top) / rect.height - 0.5);
+  }
+
+  function reset() {
+    x.set(0);
+    y.set(0);
+  }
+
   return (
-    <section className="relative min-h-screen px-6 md:px-16 py-16">
+    <motion.div
+      className="skill-perspective"
+      onPointerEnter={() => onActivate(index)}
+      onFocus={() => onActivate(index)}
+      onBlur={() => onActivate(-1)}
+      onClick={() => onActivate(index)}
+      tabIndex={0}
+      initial={reduced ? false : { opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{
+        duration: reduced ? 0 : 0.35,
+        delay: reduced ? 0 : index * 0.05
+      }}
+      onPointerMove={handleMove}
+      onPointerLeave={() => { reset(); onActivate(-1); }}
+    >
+      <motion.article
+        className={`luxury-skill-card ${active === index ? "reactor-active" : ""}`}
+        style={reduced ? {} : { rotateX, rotateY }}
+      >
+        <div className="flex items-center justify-between">
 
-      <div className="max-w-7xl mx-auto">
+          <div className="skill-icon">
+            <Icon size={23} />
+          </div>
 
-        {/* Page Heading */}
-
-        <motion.div
-          initial={{ opacity: 0, y: -30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16"
-        >
-
-          <p className="text-red-500 tracking-[6px] text-sm mb-5">
-            02 / TECHNICAL EXPERTISE
-          </p>
-
-          <h1 className="text-5xl md:text-7xl font-black">
-            Technical
-            <span className="text-red-500"> Skills.</span>
-          </h1>
-
-          <p className="text-gray-400 mt-5">
-            Technologies and tools I work with.
-          </p>
-
-          <motion.div
-            initial={{ width: 0 }}
-            animate={{ width: 100 }}
-            transition={{ duration: 1 }}
-            className="h-[2px] bg-red-500 mx-auto mt-6"
-          />
-
-        </motion.div>
-
-        {/* Skills Grid */}
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
-
-          {skills.map((skill, index) => {
-            const Icon = skill.icon;
-
-            return (
-              <motion.div
-                key={skill.title}
-                initial={{
-                  opacity: 0,
-                  y: 40,
-                  scale: 0.95
-                }}
-                animate={{
-                  opacity: 1,
-                  y: 0,
-                  scale: 1
-                }}
-                transition={{
-                  duration: 0.5,
-                  delay: index * 0.12
-                }}
-                whileHover={{
-                  y: -8,
-                  rotateX: 4,
-                  rotateY: -4
-                }}
-                style={{ transformPerspective: 1000 }}
-                className="group relative overflow-hidden p-8 rounded-2xl border border-red-500/20 bg-white/[0.03] backdrop-blur-md hover:border-red-500/70 hover:shadow-[0_0_35px_rgba(255,0,60,0.15)] transition-colors"
-              >
-
-                {/* Background Glow */}
-
-                <div className="absolute -top-20 -right-20 w-48 h-48 rounded-full bg-red-600/10 blur-3xl pointer-events-none" />
-
-                {/* Floating Icon */}
-
-                <motion.div
-                  animate={{ y: [0, -7, 0] }}
-                  transition={{
-                    duration: 3,
-                    repeat: Infinity,
-                    delay: index * 0.3
-                  }}
-                  className="relative w-16 h-16 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center mb-6"
-                >
-                  <Icon
-                    size={32}
-                    className="text-red-500"
-                  />
-                </motion.div>
-
-                {/* Skill Title */}
-
-                <h2 className="text-xl font-bold mb-6">
-                  {skill.title}
-                </h2>
-
-                {/* Technology Tags */}
-
-                <div className="flex flex-wrap gap-2">
-
-                  {skill.technologies.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-3 py-2 text-xs text-gray-300 rounded-lg bg-red-500/[0.06] border border-red-500/15 hover:text-red-400 hover:border-red-500/50 transition-colors"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-
-                </div>
-
-              </motion.div>
-            );
-          })}
+          <span className="text-xs text-gray-500">
+            / {item.number}
+          </span>
 
         </div>
+
+        <h3 className="text-base md:text-lg font-semibold mt-4">
+          {item.title}
+        </h3>
+
+        <div className="skill-technologies">
+          {item.technologies.map((tech) => (
+            <span key={tech}>{tech}</span>
+          ))}
+        </div>
+
+      </motion.article>
+    </motion.div>
+  );
+}
+
+export default function Skills() {
+  const [active, setActive] = useState(-1);
+
+  const accents = [
+    "#a78bfa", "#60a5fa", "#22d3ee",
+    "#c084fc", "#818cf8", "#2dd4bf"
+  ];
+
+  const accent = accents[active] || "#a78bfa";
+  return (
+    <section className="luxury-skills" style={{ "--reactor-accent": accent }}>
+
+      <div className="luxury-skills-inner">
+
+        <header className="skills-heading">
+
+          <p className="text-violet-400 text-xs tracking-[4px]">
+            02 / TECHNICAL SKILLS
+          </p>
+
+          <h2>
+            My technology <span>stack.</span>
+          </h2>
+
+          <p className="text-sm text-gray-400">
+            Technologies and tools I use and continue to explore
+            through practical engineering projects.
+          </p>
+
+        </header>
+
+        <div className="technology-layout">
+
+          <div className="technology-column">
+            {skills.slice(0, 3).map((item, index) => (
+              <SkillCard
+                key={item.title}
+                item={item}
+                index={index}
+                active={active}
+                onActivate={setActive}
+              />
+            ))}
+          </div>
+
+          <div className="technology-center">
+            <div className="technology-halo" />
+
+            <div className="technology-canvas">
+              <TechnologyUniverse active={active} />
+            </div>
+
+            <p className="technology-label">
+              {active >= 0 ? skills[active].title.toUpperCase() : "TECHNOLOGY CORE"}
+            </p>
+
+            <p className="technology-description">
+              {active >= 0 ? "Connected to technology core" : "Explore the connected disciplines"}
+            </p>
+          </div>
+
+          <div className="technology-column">
+            {skills.slice(3).map((item, index) => (
+              <SkillCard
+                key={item.title}
+                item={item}
+                index={index + 3}
+                active={active}
+                onActivate={setActive}
+              />
+            ))}
+          </div>
+
+        </div>
+
+        <p className="skills-footer">
+          CONTINUOUS LEARNING
+          <span />
+          PRACTICAL ENGINEERING
+          <span />
+          BUILDING REAL APPLICATIONS
+        </p>
 
       </div>
 
     </section>
   );
 }
+
+

@@ -1,0 +1,147 @@
+﻿@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/space-grotesk";
+
+:root {
+  --tn-background: #08090c;
+  --tn-surface: #181c24;
+  --tn-metal: #a9b7c9;
+  --tn-silver: #dde7f3;
+  --tn-white: #f5f7fa;
+  --tn-muted: #a9b7c9;
+  --tn-border: #dde7f325;
+
+  --tn-gradient: linear-gradient(
+    120deg,
+    #f5f7fa,
+    #a9b7c9
+  );
+
+  --tn-heading: "Space Grotesk Variable", sans-serif;
+  --tn-body: "Manrope Variable", sans-serif;
+}
+
+html,
+body,
+#root {
+  background: var(--tn-background);
+  color: var(--tn-white);
+}
+
+.luxury-portfolio {
+  background: var(--tn-background) !important;
+  color: var(--tn-white);
+  font-family: var(--tn-body);
+  min-height: 100svh;
+}
+
+.luxury-portfolio .aurora-environment {
+  display: none !important;
+}
+
+.luxury-portfolio .luxury-page {
+  background: transparent !important;
+}
+
+.luxury-portfolio h1,
+.luxury-portfolio h2,
+.luxury-portfolio h3 {
+  font-family: var(--tn-heading);
+}
+
+.luxury-portfolio .titanium-header {
+  background: transparent !important;
+}
+
+.luxury-portfolio .titanium-nav {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.luxury-portfolio ::selection {
+  background: #a9b7c9;
+  color: #08090c;
+}
+
+.luxury-portfolio :focus-visible {
+  outline-color: var(--tn-silver);
+}
+
+/* Temporary colour alignment for remaining legacy pages */
+
+.luxury-portfolio :is(
+  [class*="text-violet-"],
+  [class*="text-purple-"]
+) {
+  color: var(--tn-silver) !important;
+}
+
+.luxury-portfolio :is(
+  [class*="border-violet-"],
+  [class*="border-purple-"]
+) {
+  border-color: var(--tn-border) !important;
+}
+
+.luxury-portfolio :is(
+  [class*="bg-violet-"],
+  [class*="bg-purple-"]
+) {
+  background: #dde7f30c !important;
+}
+
+.luxury-portfolio .about-compact,
+.luxury-portfolio .luxury-skills {
+  background: var(--tn-background) !important;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #08090c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #41454d;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a9b7c9;
+}
+
+@media (max-width: 900px) {
+  .luxury-portfolio .titanium-header {
+    background: #08090cf5 !important;
+  }
+}
+
+/* TITANIUM NOIR - UNIFIED ENVIRONMENT */
+
+.luxury-portfolio {
+  background: #08090c !important;
+}
+
+.luxury-portfolio .aurora-environment {
+  display: none !important;
+}
+
+.luxury-portfolio .obsidian-home,
+.luxury-portfolio .identity-page,
+.luxury-portfolio .core-skills-page {
+  background:
+    radial-gradient(
+      ellipse at 72% 45%,
+      rgba(169,183,201,.10),
+      transparent 55%
+    ),
+    #08090c !important;
+}
+
+.luxury-portfolio .titanium-header {
+  background: transparent !important;
+}
+

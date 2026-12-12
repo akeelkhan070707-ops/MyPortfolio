@@ -1,4 +1,4 @@
-
+﻿
 @import "tailwindcss";
 
 /* Global Styles */
@@ -6,7 +6,7 @@
 :root {
   font-family: Arial, Helvetica, sans-serif;
   color: white;
-  background: #050305;
+  background: #05030a;
 }
 
 * {
@@ -29,7 +29,7 @@ body {
 }
 
 ::selection {
-  background: #ff003c;
+  background: #8b5cf6;
   color: white;
 }
 
@@ -41,7 +41,7 @@ body {
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
-  background: #050305;
+  background: #05030a;
 }
 
 /* Red Background Glow */
@@ -87,8 +87,8 @@ body {
 .red-particle {
   position: absolute;
   border-radius: 50%;
-  background: #ff1744;
-  box-shadow: 0 0 10px #ff003c;
+  background: #a78bfa;
+  box-shadow: 0 0 10px #8b5cf6;
   animation: particleFloat infinite ease-in-out;
 }
 
@@ -143,11 +143,11 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #050305;
+  background: #05030a;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #ff003c;
+  background: #8b5cf6;
   border-radius: 10px;
 }
 
@@ -172,7 +172,7 @@ body {
 
 button:focus-visible,
 a:focus-visible {
-  outline: 2px solid #ff1744;
+  outline: 2px solid #a78bfa;
   outline-offset: 5px;
 }
 
@@ -195,3 +195,750 @@ canvas {
     scroll-behavior: auto;
   }
 }
+
+
+/* DIGITAL GENESIS - Global motion system */
+
+html {
+  scroll-behavior: auto;
+}
+
+.genesis-section {
+  position: relative;
+  scroll-margin-top: 95px;
+  isolation: isolate;
+}
+
+.genesis-section + .genesis-section {
+  border-top: 1px solid rgba(139, 92, 246, 0.12);
+}
+
+::selection {
+  background: #7c3aed;
+  color: white;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #05030a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #6d28d9;
+  border-radius: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* DIGITAL GENESIS - Layout refinement */
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: #05030a;
+}
+
+.portfolio-shell {
+  min-height: 100svh;
+  background: #05030a;
+  color: #f5f3ff;
+}
+
+.portfolio-section {
+  position: relative;
+  min-height: calc(100svh - 80px);
+  scroll-margin-top: 90px;
+  isolation: isolate;
+}
+
+.portfolio-section + .portfolio-section {
+  border-top: 1px solid rgba(139, 92, 246, 0.10);
+}
+
+.portfolio-section > section {
+  min-height: calc(100svh - 80px);
+}
+
+.portfolio-section:not(#home) > section {
+  padding-top: clamp(64px, 7vw, 112px);
+  padding-bottom: clamp(64px, 7vw, 112px);
+}
+
+.portfolio-section p {
+  line-height: 1.75;
+}
+
+.portfolio-section h1,
+.portfolio-section h2,
+.portfolio-section h3 {
+  text-wrap: balance;
+}
+
+.portfolio-section img {
+  max-width: 100%;
+}
+
+.portfolio-section button,
+.portfolio-section a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: #7c3aed;
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .portfolio-section {
+    scroll-margin-top: 75px;
+  }
+
+  .portfolio-section:not(#home) > section {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+
+  .portfolio-section h1,
+  .portfolio-section h2 {
+    overflow-wrap: break-word;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* Compact About layout */
+
+#about > .about-compact {
+  min-height: calc(100svh - 80px);
+  display: flex;
+  align-items: center;
+  padding-top: 32px;
+  padding-bottom: 32px;
+}
+
+@media (min-width: 1024px) and (max-height: 800px) {
+  #about > .about-compact {
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  #about .about-compact h2 {
+    font-size: clamp(36px, 4vw, 52px);
+  }
+}
+
+@media (max-width: 1023px) {
+  #about > .about-compact {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+}
+
+
+/* Luxury portfolio - independent pages */
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  background: #09090f;
+  color: #f5f5f7;
+}
+
+.luxury-portfolio {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: #09090f;
+}
+
+.luxury-page {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+}
+
+.luxury-page > section {
+  min-height: calc(100svh - 80px);
+}
+
+.luxury-page .about-compact {
+  display: flex;
+  align-items: center;
+  padding-top: 32px;
+  padding-bottom: 32px;
+}
+
+.luxury-page img {
+  max-width: 100%;
+}
+
+.luxury-page h1,
+.luxury-page h2 {
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 1023px) {
+  .luxury-page .about-compact {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+}
+
+
+/* Luxury Skills Page */
+
+.luxury-skills {
+  min-height: calc(100svh - 80px);
+  display: flex;
+  align-items: center;
+  padding: 32px 6%;
+  background:
+    radial-gradient(
+      ellipse at 85% 10%,
+      rgba(124, 58, 237, 0.09),
+      transparent 45%
+    ),
+    #09090f;
+}
+
+.luxury-skills-inner {
+  width: 100%;
+  max-width: 1320px;
+  margin: auto;
+}
+
+.skills-heading {
+  margin-bottom: 26px;
+}
+
+.skills-heading h2 {
+  font-size: clamp(34px, 4vw, 60px);
+  font-weight: 750;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  margin: 12px 0;
+}
+
+.skills-heading h2 span {
+  color: #a78bfa;
+}
+
+.luxury-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.skill-perspective {
+  perspective: 1000px;
+  min-width: 0;
+}
+
+.luxury-skill-card {
+  height: 100%;
+  padding: 20px;
+  border: 1px solid rgba(167, 139, 250, 0.16);
+  border-radius: 16px;
+  background: linear-gradient(
+    145deg,
+    #171320,
+    #100e17
+  );
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.luxury-skill-card:hover {
+  border-color: rgba(167, 139, 250, 0.5);
+  box-shadow: 0 12px 35px rgba(124, 58, 237, 0.09);
+}
+
+.skill-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  color: #c4b5fd;
+  background: rgba(139, 92, 246, 0.10);
+}
+
+.skill-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 14px;
+}
+
+.skill-technologies span {
+  font-size: 12px;
+  color: #d4d0df;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.025);
+  padding: 5px 10px;
+  border-radius: 6px;
+}
+
+.skills-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+  color: #a1a1aa;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.skills-footer span {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #8b5cf6;
+}
+
+@media (min-width: 1024px) and (max-height: 800px) {
+  .luxury-skills {
+    padding-top: 22px;
+    padding-bottom: 22px;
+  }
+
+  .skills-heading {
+    margin-bottom: 20px;
+  }
+
+  .skills-heading h2 {
+    font-size: 42px;
+  }
+
+  .luxury-skill-card {
+    padding: 16px;
+  }
+
+  .skills-footer {
+    margin-top: 18px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .luxury-skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .luxury-skills {
+    padding: 32px 20px;
+  }
+
+  .luxury-skills-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .luxury-skill-card {
+    transition: none;
+  }
+}
+
+
+/* Technology Core - Premium 3D layout */
+
+.technology-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+}
+
+.technology-column {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.technology-column .luxury-skill-card {
+  padding: 15px;
+}
+
+.technology-column .skill-icon {
+  width: 34px;
+  height: 34px;
+}
+
+.technology-column h3 {
+  margin-top: 10px;
+  font-size: 15px;
+}
+
+.technology-column .skill-technologies {
+  margin-top: 10px;
+  gap: 5px;
+}
+
+.technology-column .skill-technologies span {
+  padding: 4px 8px;
+  font-size: 11px;
+}
+
+.technology-center {
+  position: relative;
+  min-width: 0;
+  text-align: center;
+  isolation: isolate;
+}
+
+.technology-halo {
+  position: absolute;
+  inset: 10%;
+  z-index: -1;
+  background: radial-gradient(
+    circle,
+    rgba(124, 58, 237, 0.23),
+    transparent 70%
+  );
+  filter: blur(30px);
+  pointer-events: none;
+}
+
+.technology-canvas {
+  height: clamp(280px, 32vw, 430px);
+  width: 100%;
+}
+
+.technology-label {
+  color: #c4b5fd;
+  font-size: 10px;
+  letter-spacing: 5px;
+  margin-top: 8px;
+}
+
+.technology-description {
+  color: #a1a1aa;
+  font-size: 11px;
+  margin-top: 10px;
+}
+
+.technology-fallback {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: #a78bfa;
+  letter-spacing: 6px;
+}
+
+@media (min-width: 1024px) and (max-height: 800px) {
+  .technology-canvas {
+    height: 300px;
+  }
+
+  .technology-column .luxury-skill-card {
+    padding: 12px;
+  }
+
+  .technology-column {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .technology-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .technology-center {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .technology-canvas {
+    height: 280px;
+  }
+}
+
+@media (max-width: 600px) {
+  .technology-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .technology-center {
+    grid-column: 1;
+  }
+
+  .technology-canvas {
+    height: 240px;
+  }
+}
+
+
+/* Technology Reactor - Visual Polish */
+
+.luxury-skills {
+  background:
+    radial-gradient(ellipse at 50% 55%, rgba(109, 40, 217, 0.15), transparent 38%),
+    radial-gradient(ellipse at 90% 0%, rgba(124, 58, 237, 0.07), transparent 40%),
+    #09090f;
+}
+
+.technology-column .luxury-skill-card {
+  background: linear-gradient(
+    125deg,
+    rgba(139, 92, 246, 0.08),
+    #15121f 50%,
+    #100e17
+  );
+  border-color: rgba(167, 139, 250, 0.22);
+}
+
+.technology-column .luxury-skill-card:hover {
+  border-color: #a78bfa;
+  box-shadow:
+    0 0 30px rgba(139, 92, 246, 0.16),
+    inset 0 0 20px rgba(139, 92, 246, 0.05);
+}
+
+.technology-halo {
+  inset: 0;
+  background: radial-gradient(
+    circle,
+    rgba(124, 58, 237, 0.3),
+    transparent 65%
+  );
+}
+
+.technology-column .skill-icon {
+  box-shadow: 0 0 18px rgba(139, 92, 246, 0.15);
+}
+
+.skills-footer {
+  display: none;
+}
+
+
+/* Global cinematic environment integration */
+
+.luxury-portfolio {
+  position: relative;
+  isolation: isolate;
+  background: #07060d;
+}
+
+.luxury-page {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+
+.luxury-page > section,
+.luxury-page .genesis-hero,
+.luxury-page .luxury-skills,
+.luxury-page .about-compact {
+  background: transparent !important;
+}
+
+.luxury-portfolio > nav {
+  background: rgba(7, 6, 13, 0.82);
+  backdrop-filter: blur(20px);
+}
+
+.luxury-skill-card {
+  backdrop-filter: blur(12px);
+}
+
+
+/* DIGITAL GENESIS — Luxury Design System */
+
+:root {
+  --genesis-black: #07060c;
+  --genesis-surface: #13101c;
+  --genesis-platinum: #f5f3fa;
+  --genesis-muted: #aaa6b8;
+  --genesis-violet: #a78bfa;
+  --genesis-border: rgba(196, 181, 253, 0.16);
+}
+
+.luxury-portfolio {
+  font-family: "Inter", "Segoe UI", sans-serif;
+  color: var(--genesis-platinum);
+  -webkit-font-smoothing: antialiased;
+}
+
+.luxury-page h1,
+.luxury-page h2 {
+  letter-spacing: -0.055em;
+  font-weight: 750;
+  text-wrap: balance;
+}
+
+.luxury-page h3 {
+  letter-spacing: -0.025em;
+}
+
+.luxury-page p {
+  line-height: 1.7;
+}
+
+.luxury-portfolio > nav {
+  border-bottom: 1px solid var(--genesis-border);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+.luxury-skill-card,
+.signature-card {
+  border: 1px solid var(--genesis-border);
+
+  background: linear-gradient(
+    135deg,
+    rgba(196, 181, 253, 0.065),
+    rgba(15, 12, 23, 0.85) 65%
+  );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.045),
+    0 12px 32px rgba(0, 0, 0, 0.18);
+}
+
+.luxury-portfolio a,
+.luxury-portfolio button {
+  transition-property:
+    color, background-color, border-color, box-shadow;
+  transition-duration: 250ms;
+}
+
+.luxury-portfolio a:focus-visible,
+.luxury-portfolio button:focus-visible {
+  outline: 2px solid #c4b5fd;
+  outline-offset: 5px;
+}
+
+::selection {
+  color: white;
+  background: #6d28d9;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07060c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #6d28d9;
+  border-radius: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .luxury-portfolio a,
+  .luxury-portfolio button {
+    transition-duration: 0s;
+  }
+}
+
+
+/* Connected Intelligence Reactor */
+
+.technology-center {
+  --reactor-accent: inherit;
+}
+
+.technology-halo {
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--reactor-accent) 30%, transparent),
+    transparent 68%
+  );
+}
+
+.technology-label {
+  color: var(--reactor-accent);
+  transition: color 0.4s ease;
+}
+
+.luxury-skill-card.reactor-active {
+  border-color: var(--reactor-accent);
+  box-shadow:
+    0 0 28px color-mix(
+      in srgb,
+      var(--reactor-accent) 18%,
+      transparent
+    ),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.reactor-active .skill-icon {
+  color: var(--reactor-accent);
+}
+
+.skill-perspective {
+  position: relative;
+  outline-offset: 4px;
+  border-radius: 16px;
+}
+
+.skill-perspective:focus-visible {
+  outline: 2px solid #c4b5fd;
+}
+
+@media (min-width: 1024px) {
+  .technology-column .skill-perspective::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 20px;
+    height: 1px;
+    pointer-events: none;
+    opacity: 0;
+    background: var(--reactor-accent);
+    box-shadow: 0 0 12px var(--reactor-accent);
+    transition: opacity 0.3s;
+  }
+
+  .technology-column:first-child .skill-perspective::after {
+    left: 100%;
+  }
+
+  .technology-column:last-child .skill-perspective::after {
+    right: 100%;
+  }
+
+  .skill-perspective:has(.reactor-active)::after {
+    opacity: 1;
+    animation: reactor-signal 1.5s ease-in-out infinite;
+  }
+}
+
+@keyframes reactor-signal {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-perspective:has(.reactor-active)::after {
+    animation: none;
+  }
+}
+

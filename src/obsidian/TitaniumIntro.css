@@ -1,0 +1,385 @@
+﻿.titanium-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  isolation: isolate;
+  overflow: hidden;
+  background: #08090c;
+  color: #dde7f3;
+  font-family: "Manrope Variable", sans-serif;
+}
+
+.ti-atmosphere {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse at 50% 48%,
+      #8996a824,
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 50% 100%,
+      #a9b7c912,
+      transparent 55%
+    );
+}
+
+.ti-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(#a9b7c908 1px, transparent 1px),
+    linear-gradient(90deg, #a9b7c908 1px, transparent 1px);
+  background-size: 65px 65px;
+  mask-image: radial-gradient(
+    ellipse at center,
+    black,
+    transparent 75%
+  );
+}
+
+.ti-topline,
+.ti-footer {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #8996a8;
+  z-index: 5;
+}
+
+.ti-topline {
+  top: 5%;
+}
+
+.ti-footer {
+  bottom: 5%;
+}
+
+.ti-architecture {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  perspective: 1000px;
+  animation: ti-portal 2.2s
+    cubic-bezier(.22,1,.36,1) both;
+}
+
+.ti-frame {
+  position: absolute;
+  width: var(--frame-size);
+  height: var(--frame-size);
+  opacity: var(--frame-opacity);
+  animation: ti-assembly 1.15s
+    cubic-bezier(.22,1,.36,1) both;
+  animation-delay: var(--frame-delay);
+}
+
+.ti-frame i {
+  position: absolute;
+  display: block;
+  background: linear-gradient(
+    135deg,
+    #343d49,
+    #b7c9e5 30%,
+    #f5f7fa 43%,
+    #8996a8 55%,
+    #181c24
+  );
+  box-shadow:
+    0 0 12px #a9b7c91a,
+    inset 0 1px 1px #ffffff50;
+}
+
+.ti-frame i:nth-child(1) {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+}
+
+.ti-frame i:nth-child(2) {
+  right: 0;
+  top: 0;
+  width: 3px;
+  height: 100%;
+}
+
+.ti-frame i:nth-child(3) {
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+}
+
+.ti-frame i:nth-child(4) {
+  left: 0;
+  top: 0;
+  width: 3px;
+  height: 100%;
+}
+
+.ti-identity {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  text-align: center;
+  animation: ti-identity-exit 2.2s both;
+}
+
+.ti-eyebrow,
+.ti-edition,
+.ti-tagline {
+  font-size: 10px;
+  letter-spacing: 5px;
+  animation: ti-reveal .6s .8s both;
+}
+
+.ti-eyebrow {
+  color: #8996a8;
+  letter-spacing: 3px;
+}
+
+.ti-name {
+  display: flex;
+  justify-content: center;
+  margin: 12px 0;
+  font-family: "Space Grotesk Variable", sans-serif;
+  font-size: clamp(64px, 12vw, 150px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -.065em;
+}
+
+.ti-name span {
+  display: inline-block;
+  color: transparent;
+  background: linear-gradient(
+    175deg,
+    #ffffff 5%,
+    #dde7f3 30%,
+    #8996a8 60%,
+    #e5edf8 90%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: ti-letter .65s
+    cubic-bezier(.22,1,.36,1) both;
+  animation-delay: calc(.55s + var(--letter-delay));
+}
+
+.ti-edition {
+  color: #dde7f3;
+  letter-spacing: 9px;
+}
+
+.ti-line {
+  width: 110px;
+  height: 1px;
+  margin: 24px 0 18px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #dde7f3,
+    transparent
+  );
+  animation: ti-line-reveal .65s .9s both;
+}
+
+.ti-tagline {
+  font-size: 8px;
+  letter-spacing: 3px;
+  color: #8996a8;
+}
+
+.ti-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ti-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #dde7f3;
+  box-shadow: 0 0 10px #dde7f3;
+}
+
+.ti-skip {
+  padding: 10px 16px;
+  border: 1px solid #a9b7c933;
+  border-radius: 5px;
+  background: #101217;
+  color: #dde7f3;
+  font: inherit;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.ti-skip:hover,
+.ti-skip:focus-visible {
+  background: #252a32;
+  border-color: #a9b7c9;
+}
+
+@keyframes ti-assembly {
+  from {
+    transform: scale(1.8) rotate(22deg);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) rotate(0deg);
+    opacity: var(--frame-opacity);
+  }
+}
+
+@keyframes ti-portal {
+  0% { transform: scale(.8); }
+  55% { transform: scale(1); }
+  72% { transform: scale(1.04); }
+  100% { transform: scale(3.8); opacity: 0; }
+}
+
+@keyframes ti-letter {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes ti-reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ti-line-reveal {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes ti-identity-exit {
+  0%, 75% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
+
+@media (max-width: 600px) {
+  .ti-architecture {
+    inset: -10%;
+  }
+
+  .ti-eyebrow {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .ti-edition {
+    font-size: 9px;
+    letter-spacing: 6px;
+  }
+
+  .ti-topline,
+  .ti-footer {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .ti-skip {
+    padding: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .titanium-intro {
+    display: none;
+  }
+}
+
+/* Extended cinematic sequence */
+
+.ti-architecture {
+  animation-duration: 4.5s;
+}
+
+.ti-frame {
+  animation-duration: 1.8s;
+  animation-delay: calc(var(--frame-delay) * 1.8);
+}
+
+.ti-name span {
+  animation-duration: 1s;
+  animation-delay: calc(1.2s + var(--letter-delay));
+}
+
+.ti-eyebrow,
+.ti-edition,
+.ti-tagline {
+  animation-duration: 0.9s;
+  animation-delay: 1.6s;
+}
+
+.ti-line {
+  animation-duration: 1s;
+  animation-delay: 1.8s;
+}
+
+.ti-identity {
+  animation-duration: 4.5s;
+}
+
+@keyframes ti-portal {
+  0% {
+    transform: scale(.65);
+    opacity: 0;
+  }
+
+  35% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  78% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(4.5);
+    opacity: 0;
+  }
+}
+
+@keyframes ti-identity-exit {
+  0%, 82% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+

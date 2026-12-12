@@ -1,8 +1,12 @@
-
-import { useState } from "react";
-import { NavLink } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+﻿import { useState } from "react";
+import { NavLink, Link, useLocation } from "react-router-dom";
+import {
+  motion,
+  AnimatePresence,
+  useReducedMotion
+} from "framer-motion";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import "./TitaniumNavbar.css";
 
 const pages = [
   { name: "Home", path: "/" },
@@ -14,49 +18,49 @@ const pages = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const reduced = useReducedMotion();
+  const location = useLocation();
 
   return (
-    <nav className="sticky top-0 z-50 bg-black/90 backdrop-blur-md border-b border-red-500/20">
+    <header className="titanium-header">
 
-      <div className="flex items-center justify-between px-6 md:px-12 py-5">
+      <nav className="titanium-nav" aria-label="Main navigation">
 
-        {/* Logo */}
-
-        <NavLink
+        <Link
           to="/"
+          className="titanium-brand"
           onClick={() => setOpen(false)}
-          className="text-2xl font-black tracking-widest text-red-500"
         >
-          AKEEL.
-        </NavLink>
+          <strong>AKEEL<span>.</span></strong>
+          <small>DIGITAL GENESIS</small>
+        </Link>
 
-        {/* Desktop Navigation */}
-
-        <div className="hidden md:flex items-center gap-8">
+        <div className="titanium-links">
 
           {pages.map((page) => (
             <NavLink
               key={page.path}
               to={page.path}
               end={page.path === "/"}
-              className={({ isActive }) =>
-                `relative text-sm py-2 transition-colors ${
-                  isActive
-                    ? "text-red-500"
-                    : "text-gray-400 hover:text-red-500"
-                }`
-              }
+              className="titanium-link"
             >
               {({ isActive }) => (
                 <>
-                  {page.name}
-
                   {isActive && (
                     <motion.span
-                      layoutId="navUnderline"
-                      className="absolute bottom-0 left-0 w-full h-[2px] bg-red-500"
+                      layoutId={reduced ? undefined : "titanium-active"}
+                      className="titanium-active"
+                      transition={{
+                        type: "spring",
+                        stiffness: 350,
+                        damping: 32
+                      }}
                     />
                   )}
+
+                  <span className="titanium-link-text">
+                    {page.name}
+                  </span>
                 </>
               )}
             </NavLink>
@@ -64,61 +68,51 @@ export default function Navbar() {
 
         </div>
 
-        {/* Mobile Menu Button */}
+        <Link
+          to="/contact"
+          className="titanium-connect"
+        >
+          Let's connect
+          <ArrowUpRight size={15} />
+        </Link>
 
         <button
-          onClick={() => setOpen(!open)}
-          className="md:hidden text-red-500 p-2"
+          className="titanium-menu-button"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
-          aria-controls="mobile-navigation"
+          aria-controls="titanium-mobile"
+          onClick={() => setOpen(!open)}
         >
-          {open ? <X size={28} /> : <Menu size={28} />}
+          {open ? <X size={22} /> : <Menu size={22} />}
         </button>
 
-      </div>
-
-      {/* Mobile Navigation */}
+      </nav>
 
       <AnimatePresence>
-
         {open && (
           <motion.div
-            id="mobile-navigation"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="md:hidden overflow-hidden border-t border-red-500/10 bg-[#100508]"
+            id="titanium-mobile"
+            className="titanium-mobile"
+            key={location.pathname}
+            initial={reduced ? false : { opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
           >
-
-            <div className="flex flex-col gap-2 px-6 py-5">
-
-              {pages.map((page) => (
-                <NavLink
-                  key={page.path}
-                  to={page.path}
-                  end={page.path === "/"}
-                  onClick={() => setOpen(false)}
-                  className={({ isActive }) =>
-                    `px-4 py-3 rounded-lg transition-colors ${
-                      isActive
-                        ? "text-red-500 bg-red-500/10 border-l-2 border-red-500"
-                        : "text-gray-300 hover:bg-red-500/5"
-                    }`
-                  }
-                >
-                  {page.name}
-                </NavLink>
-              ))}
-
-            </div>
-
+            {pages.map((page) => (
+              <NavLink
+                key={page.path}
+                to={page.path}
+                end={page.path === "/"}
+                onClick={() => setOpen(false)}
+              >
+                {page.name}
+                <ArrowUpRight size={15} />
+              </NavLink>
+            ))}
           </motion.div>
         )}
-
       </AnimatePresence>
 
-    </nav>
+    </header>
   );
 }

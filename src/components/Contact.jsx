@@ -1,3 +1,4 @@
+﻿import "./TitaniumHorizon.css";
 
 import { motion } from "framer-motion";
 import { Mail, Download, ArrowUpRight } from "lucide-react";
@@ -36,161 +37,116 @@ const contacts = [
 
 export default function Contact() {
   return (
-    <section className="relative min-h-screen px-6 md:px-16 py-16">
+    <section className="horizon-page">
 
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 items-center gap-12">
+      <div className="horizon-atmosphere" />
 
-        {/* Contact Information */}
+      <div className="horizon-topline">
+        <span>04 / GLOBAL CONNECTION</span>
+        <span>TITANIUM NOIR / 2026</span>
+      </div>
+
+      <div className="horizon-layout">
 
         <motion.div
-          initial={{ opacity: 0, x: -40 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
-          className="min-w-0"
+          className="horizon-intro"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.7 }}
         >
 
-          <p className="text-red-500 tracking-[6px] text-sm mb-6">
-            04 / GET IN TOUCH
-          </p>
+          <div className="horizon-availability">
+            <i /> OPEN TO INTERNSHIPS
+          </div>
 
-          <h1 className="text-5xl md:text-7xl font-black">
-            Let's
-            <span className="block text-red-500">
-              Connect.
-            </span>
+          <h1>
+            Let's build
+            <span>something</span>
+            extraordinary.
           </h1>
 
-          <p className="text-gray-400 leading-relaxed mt-6 max-w-lg">
-            I am open to internship opportunities,
-            professional collaborations and innovative
-            projects in Cybersecurity, IoT and Software
-            Development.
+          <p className="horizon-description">
+            Open to internship opportunities, meaningful
+            collaborations and innovative projects in
+            Cybersecurity, IoT and Software Development.
           </p>
 
-          {/* Contact Cards */}
+          <div className="horizon-links">
 
-          <div className="space-y-4 mt-10">
-
-            {contacts.map((item, index) => {
+            {contacts.filter(item => item.link).map((item, index) => {
               const Icon = item.icon;
 
-              const content = (
-                <>
-                  <div className="w-12 h-12 shrink-0 flex items-center justify-center rounded-xl bg-red-500/10">
-                    <Icon
-                      size={23}
-                      className="text-red-500"
-                    />
-                  </div>
-
-                  <div className="flex-1 min-w-0">
-                    <h3 className="font-semibold">
-                      {item.title}
-                    </h3>
-
-                    <p className="text-gray-400 text-sm mt-1">
-                      {item.description}
-                    </p>
-                  </div>
-
-                  {item.link ? (
-                    <ArrowUpRight
-                      size={20}
-                      className="text-red-500 shrink-0"
-                    />
-                  ) : (
-                    <span className="text-xs text-gray-500 shrink-0">
-                      Coming soon
-                    </span>
-                  )}
-                </>
-              );
-
-              const cardStyle =
-                "flex items-center gap-3 sm:gap-4 p-4 sm:p-5 rounded-xl border border-red-500/20 bg-white/[0.03] hover:border-red-500/60 transition-colors";
-
               return (
-                <motion.div
+                <a
                   key={item.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.15 }}
-                  whileHover={item.link ? { x: 5 } : {}}
+                  href={item.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="horizon-link"
                 >
+                  <Icon size={21} />
 
-                  {item.link ? (
-                    <a
-                      href={item.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Open ${item.title}`}
-                      className={cardStyle}
-                    >
-                      {content}
-                    </a>
-                  ) : (
-                    <div className={cardStyle}>
-                      {content}
-                    </div>
-                  )}
+                  <div>
+                    <strong>{item.title}</strong>
+                    <p>{item.description}</p>
+                  </div>
 
-                </motion.div>
+                  <span className="horizon-link-index">
+                    0{index + 1}
+                  </span>
+
+                  <ArrowUpRight size={18} />
+                </a>
               );
             })}
 
           </div>
 
-          {/* Resume Button */}
-
           {contactDetails.resume ? (
             <a
               href={contactDetails.resume}
               download
-              className="inline-flex items-center gap-3 mt-8 px-8 py-4 rounded-xl bg-red-600 hover:bg-red-700 font-semibold transition-colors"
+              className="horizon-resume"
             >
-              <Download size={20} />
+              <Download size={17} />
               Download Resume
             </a>
           ) : (
-            <button
-              disabled
-              className="inline-flex items-center gap-3 mt-8 px-6 sm:px-8 py-4 rounded-xl border border-red-500/30 text-gray-500 cursor-not-allowed"
-            >
-              <Download size={20} />
-              Resume Coming Soon
-            </button>
+            <p className="horizon-resume-pending">
+              <Download size={15} />
+              Resume coming soon
+            </p>
           )}
 
         </motion.div>
 
-        {/* 3D Globe */}
-
         <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
+          className="horizon-art"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
           transition={{ duration: 1 }}
-          className="w-full min-w-0"
         >
 
-          <ContactGlobe />
+          <div className="horizon-halo" />
 
-          <p className="text-center text-red-500/70 text-xs tracking-[5px]">
-            GLOBAL CONNECTION
-          </p>
+          <div className="horizon-globe">
+            <ContactGlobe />
+          </div>
+
+          <div className="horizon-caption">
+            <span>FIG. 04 / TITANIUM HORIZON</span>
+            <h2>Beyond<br />distances.</h2>
+            <p>IDEAS HAVE NO BOUNDARIES.</p>
+          </div>
 
         </motion.div>
 
       </div>
 
-      {/* Footer */}
-
-      <footer className="max-w-7xl mx-auto mt-20 pt-8 border-t border-red-500/15 text-center">
-
-        <p className="text-gray-500 text-sm">
-          © {new Date().getFullYear()} Akeel.
-          Designed & Developed with Passion.
-        </p>
-
+      <footer className="horizon-footer">
+        <span>DESIGNED WITH INTENTION.</span>
+        <span>INDEPENDENT DEVELOPER / PORTFOLIO</span>
+        <span>&copy; {new Date().getFullYear()} AKEEL KHAN</span>
       </footer>
 
     </section>

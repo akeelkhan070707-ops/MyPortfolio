@@ -1,130 +1,121 @@
-
-import { motion } from "framer-motion";
-import { Shield, Cpu, Code } from "lucide-react";
-import CyberShield from "./CyberShield";
+﻿import { motion, useReducedMotion } from "framer-motion";
+import { GraduationCap, Shield, Cpu, Code, Brain, ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const interests = [
-  {
-    icon: Shield,
-    title: "Cybersecurity",
-    description: "Network security, cryptography and secure systems."
-  },
-  {
-    icon: Cpu,
-    title: "Internet of Things",
-    description: "Smart devices, embedded systems and automation."
-  },
-  {
-    icon: Code,
-    title: "Software Development",
-    description: "Building modern and practical software solutions."
-  }
+  { icon: Shield, title: "Cybersecurity", text: "Secure systems and network security" },
+  { icon: Cpu, title: "Internet of Things", text: "Connected devices and digital twins" },
+  { icon: Code, title: "Software Development", text: "Practical full-stack applications" },
+  { icon: Brain, title: "Applied AI", text: "Intelligent monitoring and analytics" }
 ];
 
 export default function About() {
+  const reduced = useReducedMotion();
+
   return (
-    <section className="relative min-h-screen px-6 md:px-16 py-16">
+    <section className="about-compact bg-[#05030a] px-6 md:px-16">
 
-      <div className="max-w-7xl mx-auto">
+      <div className="w-full max-w-7xl mx-auto">
 
-        <div className="grid md:grid-cols-2 items-center gap-10">
+        <motion.div
+          initial={reduced ? false : { opacity: 0, y: 15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: reduced ? 0 : 0.6 }}
+          className="grid lg:grid-cols-[1fr_1fr] gap-8 lg:gap-16 items-center"
+        >
 
-          <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-
-            <p className="text-red-500 tracking-[6px] text-sm mb-6">
+          <div>
+            <p className="text-violet-400 text-xs tracking-[4px] mb-5">
               01 / ABOUT ME
             </p>
 
-            <h1 className="text-4xl md:text-6xl font-black leading-tight">
-              Building a Secure
-              <span className="block text-red-500">
-                Digital Future.
+            <h2 className="text-4xl md:text-6xl font-black tracking-tight">
+              Curiosity meets
+              <span className="block text-violet-400">
+                engineering.
               </span>
-            </h1>
-
-            <h2 className="text-xl text-gray-300 mt-6">
-              IoT & Cybersecurity Student
             </h2>
 
-            <p className="text-gray-400 leading-relaxed mt-6">
-              I am a third-year B.Tech student at KL University,
-              specializing in Cybersecurity within the Internet
-              of Things domain.
+            <p className="text-gray-300 text-sm md:text-base leading-relaxed mt-5">
+              I'm Akeel Khan, a third-year IoT student specializing
+              in Cybersecurity at KL University. I enjoy exploring
+              connected systems, intelligent applications and
+              practical software engineering.
             </p>
 
-            <p className="text-gray-400 leading-relaxed mt-4">
-              I am passionate about exploring emerging technologies,
-              developing secure applications and building innovative
-              solutions that address real-world challenges.
+            <div className="flex items-center gap-4 mt-6 border-t border-white/10 pt-5">
+              <div className="shrink-0 w-12 h-12 rounded-xl bg-violet-500/10 flex items-center justify-center">
+                <GraduationCap size={25} className="text-violet-400" />
+              </div>
+
+              <div>
+                <h3 className="font-semibold">KL University</h3>
+                <p className="text-xs text-gray-400 mt-1">
+                  B.Tech - IoT | Cybersecurity
+                </p>
+              </div>
+            </div>
+
+            <Link
+              to="/projects"
+              className="inline-flex items-center gap-2 mt-6 text-sm font-semibold text-violet-300 hover:text-white transition-colors"
+            >
+              Explore my engineering work
+              <ArrowUpRight size={17} />
+            </Link>
+          </div>
+
+          <div>
+
+            <p className="text-xs tracking-[3px] text-gray-400 mb-4">
+              AREAS OF FOCUS
             </p>
 
-            <div className="border-l-2 border-red-500 pl-5 mt-8">
+            <div className="grid grid-cols-2 gap-3">
 
-              <p className="text-gray-500 text-sm">
-                EDUCATION
-              </p>
+              {interests.map((item) => {
+                const Icon = item.icon;
 
-              <h3 className="text-white font-bold text-xl mt-2">
-                KL University
-              </h3>
+                return (
+                  <motion.div
+                    key={item.title}
+                    whileHover={reduced ? {} : { y: -4 }}
+                    className="rounded-2xl border border-violet-500/20 bg-white/[0.025] p-4 md:p-5 hover:border-violet-400/60 transition-colors"
+                  >
+                    <Icon size={25} className="text-violet-400 mb-3" />
 
-              <p className="text-gray-400 mt-1">
-                B.Tech | IoT - Cybersecurity
-              </p>
+                    <h3 className="text-sm font-semibold">
+                      {item.title}
+                    </h3>
+
+                    <p className="text-xs text-gray-400 mt-2">
+                      {item.text}
+                    </p>
+                  </motion.div>
+                );
+              })}
 
             </div>
 
-          </motion.div>
+            <div className="mt-4 rounded-2xl border border-violet-500/20 bg-violet-500/5 p-5">
+              <p className="text-[10px] tracking-[3px] text-violet-400">
+                CURRENT FOCUS
+              </p>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1 }}
-          >
-            <CyberShield />
-          </motion.div>
+              <h3 className="text-lg font-semibold mt-2">
+                Building beyond the classroom.
+              </h3>
 
-        </div>
+              <p className="text-xs text-gray-400 mt-2">
+                Cloud-deployed projects, intelligent IoT systems
+                and practical software development.
+              </p>
+            </div>
 
-        {/* Interest Cards */}
+          </div>
 
-        <div className="grid md:grid-cols-3 gap-6 mt-12">
-
-          {interests.map((item, index) => {
-            const Icon = item.icon;
-
-            return (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.15 }}
-                whileHover={{ y: -8, scale: 1.02 }}
-                className="p-8 rounded-2xl border border-red-500/20 bg-white/[0.03] backdrop-blur-md hover:border-red-500/70 transition-colors"
-              >
-
-                <Icon
-                  size={38}
-                  className="text-red-500 mb-5"
-                />
-
-                <h3 className="text-xl font-bold mb-3">
-                  {item.title}
-                </h3>
-
-                <p className="text-gray-400 text-sm leading-relaxed">
-                  {item.description}
-                </p>
-
-              </motion.div>
-            );
-          })}
-
-        </div>
+        </motion.div>
 
       </div>
 

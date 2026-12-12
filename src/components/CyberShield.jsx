@@ -1,4 +1,4 @@
-
+﻿
 import { useRef, useMemo } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Float, OrbitControls } from "@react-three/drei";
@@ -50,7 +50,7 @@ function Shield() {
             color="#180008"
             metalness={0.8}
             roughness={0.25}
-            emissive="#ff003c"
+            emissive="#8b5cf6"
             emissiveIntensity={0.2}
           />
         </mesh>
@@ -61,7 +61,7 @@ function Shield() {
           <shapeGeometry args={[shape]} />
 
           <meshBasicMaterial
-            color="#ff1744"
+            color="#a78bfa"
             wireframe
             transparent
             opacity={0.4}
@@ -74,8 +74,8 @@ function Shield() {
           <boxGeometry args={[0.95, 0.8, 0.2]} />
 
           <meshStandardMaterial
-            color="#ff1744"
-            emissive="#ff003c"
+            color="#a78bfa"
+            emissive="#8b5cf6"
             emissiveIntensity={1}
           />
         </mesh>
@@ -88,8 +88,8 @@ function Shield() {
           />
 
           <meshStandardMaterial
-            color="#ff1744"
-            emissive="#ff003c"
+            color="#a78bfa"
+            emissive="#8b5cf6"
             emissiveIntensity={1}
           />
         </mesh>
@@ -116,7 +116,7 @@ function Shield() {
             <torusGeometry args={[radius, 0.012, 8, 80]} />
 
             <meshBasicMaterial
-              color="#ff003c"
+              color="#8b5cf6"
               transparent
               opacity={0.3}
             />
@@ -139,7 +139,7 @@ export default function CyberShield() {
 
         <pointLight
           position={[4, 4, 5]}
-          color="#ff003c"
+          color="#8b5cf6"
           intensity={35}
         />
 
@@ -160,3 +160,4 @@ export default function CyberShield() {
     </div>
   );
 }
+
