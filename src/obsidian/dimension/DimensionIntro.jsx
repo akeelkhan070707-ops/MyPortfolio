@@ -102,7 +102,7 @@ export default function DimensionIntro({ onComplete }) {
               near: 0.1,
               far: 80
             }}
-            dpr={[1, 1.25]}
+            dpr={[1, 1]}
             gl={{
               alpha: true,
               antialias: true,
@@ -122,6 +122,7 @@ export default function DimensionIntro({ onComplete }) {
     </motion.div>
   );
 }
+
 
 
 

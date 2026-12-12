@@ -1,4 +1,4 @@
-﻿import { Component, useRef } from "react";
+﻿import { Component, useRef, useState, useEffect } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Environment, Lightformer, MeshReflectorMaterial, RoundedBox } from "@react-three/drei";
 import { useReducedMotion } from "framer-motion";
@@ -90,7 +90,7 @@ function PortalScene({ reduced }) {
                 args={[w,h,d]}
                 position={[x,y,z]}
                 radius={0.06}
-                smoothness={3}
+                smoothness={2}
               >
                 <meshPhysicalMaterial
                   color="#a9b7c9"
@@ -125,7 +125,7 @@ function PortalScene({ reduced }) {
         <planeGeometry args={[60, 100]} />
         <MeshReflectorMaterial
           color="#141820"
-          resolution={256}
+          resolution={128}
           mirror={0.7}
           mixBlur={1}
           mixStrength={0.8}
@@ -140,6 +140,33 @@ function PortalScene({ reduced }) {
 
 export default function ChromeSculpture() {
   const reduced = useReducedMotion();
+  const [paused, setPaused] = useState(true);
+
+  useEffect(() => {
+    const update = () => {
+      setPaused(
+        document.hidden ||
+        Boolean(document.querySelector("[inert]"))
+      );
+    };
+
+    update();
+
+    const observer = new MutationObserver(update);
+
+    observer.observe(document.body, {
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["inert"]
+    });
+
+    document.addEventListener("visibilitychange", update);
+
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", update);
+    };
+  }, []);
 
   return (
     <div className="obsidian-sculpture" aria-hidden="true">
@@ -151,8 +178,8 @@ export default function ChromeSculpture() {
             near: 0.1,
             far: 80
           }}
-          dpr={[1, 1.25]}
-          frameloop={reduced ? "demand" : "always"}
+          dpr={[1, 1]}
+          frameloop={reduced || paused ? "demand" : "always"}
           gl={{ antialias: true }}
           fallback={<div className="portal-fallback" />}
         >
@@ -162,3 +189,5 @@ export default function ChromeSculpture() {
     </div>
   );
 }
+
+
