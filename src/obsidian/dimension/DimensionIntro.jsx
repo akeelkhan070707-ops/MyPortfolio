@@ -118,15 +118,10 @@ export default function DimensionIntro({ onComplete }) {
         </DimensionBoundary>
       </div>
 
-      <button
-        className="fourth-dimension-skip"
-        onClick={finish}
-        aria-label="Skip introduction"
-      >
-        SKIP
-      </button>
+      
     </motion.div>
   );
 }
+
 
 

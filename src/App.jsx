@@ -136,9 +136,7 @@ export default function App() {
         display: "grid",
         placeItems: "center"
       }}>
-        <button onClick={completeIntro}>
-          Skip intro
-        </button>
+        
       </div>
     }>
       <TitaniumIntro onComplete={completeIntro} />
@@ -148,6 +146,7 @@ export default function App() {
     </BrowserRouter>
   );
 }
+
 
 
 
